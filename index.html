@@ -284,7 +284,7 @@
   }
 
   textarea {
-    height: 104px;
+    height: 112px;
     resize: vertical;
     font-size: 0.8rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -1064,13 +1064,9 @@
 
         <div class="sub-heading">2. AI出力JSONデータの貼り付け・取込</div>
         <div class="helper-desc">
-          AIが返した <code>{"raceTitle": ..., "horses": [...]}</code> 形式のJSONを貼り付けて「JSONを新枠として取込」を押すと、<strong>新しい保存枠として追加</strong>されます。発走予定日時・データ調査日時はJSONから自動取得します。
+          AIが返した <code>{"raceTitle": ..., "horses": [...]}</code> 形式のJSONを貼り付けて「JSONを新枠として取込」を押すと、<strong>新しい保存枠として追加</strong>されます。発走予定日時・データ調査日時・馬場状態はJSONから自動取得します。
         </div>
-        <div>
-          <label class="field-label" for="manualTrackInput">🌱 馬場状態（任意上書き・空欄ならJSONから取得）</label>
-          <input type="text" id="manualTrackInput" placeholder="例：芝・良、ダート・稍重">
-        </div>
-        <textarea id="rawTextInput" placeholder='AIが出力したJSONデータのみを受け付けます。&#10;例：{"raceTitle":"有馬記念","raceDateTime":"2026/12/27 15:25","fetchedAt":"2026/12/13 11:00","horses":[{"num":1,"waku":1,"name":"馬名","odds":3.5,"style":"先行","mark":"◎","pro":90,"stat":88,"oddsScore":86,"buzz":84,"pace":85}]}'></textarea>
+        <textarea id="rawTextInput" placeholder='AIが出力したJSONデータのみを受け付けます。&#10;例：{"raceTitle":"有馬記念","raceDateTime":"2026/12/27 15:25","fetchedAt":"2026/12/13 11:00","trackCondition":"芝・良","horses":[{"num":1,"waku":1,"name":"馬名","odds":3.5,"style":"先行","mark":"◎","pro":90,"stat":88,"oddsScore":86,"buzz":84,"pace":85}]}'></textarea>
         <div class="grid-2">
           <button type="button" class="btn-sub" id="parseTextBtn">📥 JSONを新枠として取込</button>
           <button type="button" class="btn-clear" id="clearTextBtn">入力欄クリア</button>
@@ -1545,7 +1541,6 @@
     detailModeId = selectedModeId;
     actualResult = Object.assign({ r1: "", r2: "", r3: "" }, slot.actualResult || {});
 
-    document.getElementById("manualTrackInput").value = raceMeta.trackCondition || "";
     document.getElementById("actualRank1Input").value = actualResult.r1 || "";
     document.getElementById("actualRank2Input").value = actualResult.r2 || "";
     document.getElementById("actualRank3Input").value = actualResult.r3 || "";
@@ -2148,7 +2143,6 @@
 
   function parseJsonData() {
     const raw = document.getElementById("rawTextInput").value.trim();
-    const manualTrack = document.getElementById("manualTrackInput").value.trim();
 
     if (!raw) {
       showStatusBanner("parseFeedback", "⚠️ 貼り付け欄が空です。AIが出力したJSONデータを貼り付けてください。", true);
@@ -2204,7 +2198,7 @@
         raceTitle: obj.raceTitle || selectedTitle,
         raceDateTime: obj.raceDateTime || raceMeta.raceDateTime,
         fetchedAt: obj.fetchedAt || formatNowTimestamp(),
-        trackCondition: manualTrack || obj.trackCondition || "良（取得時点）",
+        trackCondition: obj.trackCondition || "良（取得時点）",
         sourceNote: "AI出力JSONデータ取込済"
       };
 
@@ -2225,7 +2219,7 @@
       applySlotToWorkspace(newSlot, false);
       showStatusBanner(
         "parseFeedback",
-        `🎉 取込完了！新しい保存枠に「${nextMeta.raceTitle}」（${importedHorses.length}頭立て）を追加しました（発走: ${nextMeta.raceDateTime} ／ 調査: ${nextMeta.fetchedAt} ／ 全${savedSlots.length}件）。`,
+        `🎉 取込完了！新しい保存枠に「${nextMeta.raceTitle}」（${importedHorses.length}頭立て）を追加しました（発走: ${nextMeta.raceDateTime} ／ 調査: ${nextMeta.fetchedAt} ／ 馬場: ${nextMeta.trackCondition} ／ 全${savedSlots.length}件）。`,
         false
       );
     } catch (e) {
