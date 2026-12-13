@@ -427,19 +427,25 @@
 
   .status-banner {
     margin-top: 8px;
-    padding: 9px 10px;
-    background: rgba(46, 204, 113, 0.14);
-    border: 1px solid var(--accent-green);
+    padding: 10px 12px;
+    background: linear-gradient(90deg, rgba(39, 174, 96, 0.32), rgba(46, 204, 113, 0.22));
+    border: 2px solid #4ef093;
+    border-left: 6px solid #6ef5a8;
     border-radius: 8px;
-    font-size: 0.78rem;
-    color: #c5f9da;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #e8fff1;
+    box-shadow: 0 0 14px rgba(46, 204, 113, 0.28);
     display: none;
   }
 
   .status-banner.warn {
-    background: rgba(245, 197, 66, 0.14);
-    border-color: var(--accent-gold);
-    color: #ffe89c;
+    background: linear-gradient(90deg, rgba(217, 155, 16, 0.28), rgba(245, 197, 66, 0.16));
+    border: 2px solid var(--accent-gold);
+    border-left: 6px solid #ffd859;
+    color: #fff2be;
+    font-weight: 700;
+    box-shadow: 0 0 12px rgba(245, 197, 66, 0.22);
   }
 
   .hit-box {
@@ -1051,26 +1057,20 @@
         <input type="text" id="customRaceInput" placeholder="例：カペラステークス（中山ダ1200m）、東京大賞典 など" style="display:none;">
         <button type="button" class="btn-ai-copy" id="copyPromptBtn">📋 このレースのAI調査プロンプトをコピー</button>
         <div class="status-banner" id="copyFeedback">
-          ✅ コピー完了！AIに貼り付けて実行し、出力されたJSONデータを下の「2. AI出力JSONデータの貼り付け・取込」欄に貼り付けてください。
+          ✅ プロンプトをコピーしました！AIに貼り付けて実行し、出力されたJSONデータを下の「2. AI出力JSONデータの貼り付け・取込」欄に貼り付けてください。
         </div>
 
         <hr class="sub-divider">
 
         <div class="sub-heading">2. AI出力JSONデータの貼り付け・取込</div>
         <div class="helper-desc">
-          AIが返した <code>{"raceTitle": ..., "horses": [...]}</code> 形式のJSONを貼り付けて「JSONを取り込む」を押すと、<strong>新しい保存枠として追加</strong>されます。データ調査日時はJSON内の <code>fetchedAt</code>（未記載時は取込時刻）を自動取得します。
+          AIが返した <code>{"raceTitle": ..., "horses": [...]}</code> 形式のJSONを貼り付けて「JSONを新枠として取込」を押すと、<strong>新しい保存枠として追加</strong>されます。発走予定日時・データ調査日時はJSONから自動取得します。
         </div>
-        <div class="grid-2">
-          <div>
-            <label class="field-label" for="manualRaceDateTimeInput">🏁 発走予定日時（任意上書き）</label>
-            <input type="text" id="manualRaceDateTimeInput" placeholder="例：2026/12/27 15:25">
-          </div>
-          <div>
-            <label class="field-label" for="manualTrackInput">🌱 馬場状態（任意上書き）</label>
-            <input type="text" id="manualTrackInput" placeholder="例：芝・良、ダート・稍重">
-          </div>
+        <div>
+          <label class="field-label" for="manualTrackInput">🌱 馬場状態（任意上書き・空欄ならJSONから取得）</label>
+          <input type="text" id="manualTrackInput" placeholder="例：芝・良、ダート・稍重">
         </div>
-        <textarea id="rawTextInput" placeholder='AIが出力したJSONデータのみを受け付けます。&#10;例：{"raceTitle":"有馬記念","fetchedAt":"2026/12/13 11:00","horses":[{"num":1,"waku":1,"name":"馬名","odds":3.5,"style":"先行","mark":"◎","pro":90,"stat":88,"oddsScore":86,"buzz":84,"pace":85}]}'></textarea>
+        <textarea id="rawTextInput" placeholder='AIが出力したJSONデータのみを受け付けます。&#10;例：{"raceTitle":"有馬記念","raceDateTime":"2026/12/27 15:25","fetchedAt":"2026/12/13 11:00","horses":[{"num":1,"waku":1,"name":"馬名","odds":3.5,"style":"先行","mark":"◎","pro":90,"stat":88,"oddsScore":86,"buzz":84,"pace":85}]}'></textarea>
         <div class="grid-2">
           <button type="button" class="btn-sub" id="parseTextBtn">📥 JSONを新枠として取込</button>
           <button type="button" class="btn-clear" id="clearTextBtn">入力欄クリア</button>
@@ -1432,6 +1432,14 @@
     return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  function showStatusBanner(elId, message, isWarn) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.classList.toggle("warn", Boolean(isWarn));
+    el.style.display = "block";
+    el.innerHTML = message;
+  }
+
   function findHorseByNum(num) {
     const n = Number(num);
     if (!n) return null;
@@ -1537,7 +1545,6 @@
     detailModeId = selectedModeId;
     actualResult = Object.assign({ r1: "", r2: "", r3: "" }, slot.actualResult || {});
 
-    document.getElementById("manualRaceDateTimeInput").value = raceMeta.raceDateTime || "";
     document.getElementById("manualTrackInput").value = raceMeta.trackCondition || "";
     document.getElementById("actualRank1Input").value = actualResult.r1 || "";
     document.getElementById("actualRank2Input").value = actualResult.r2 || "";
@@ -1556,19 +1563,13 @@
     persistAllSlots(false);
 
     if (showBanner) {
-      const fb = document.getElementById("slotFeedback");
-      fb.classList.remove("warn");
-      fb.style.display = "block";
-      fb.textContent = `✅ 「${raceMeta.raceTitle}」（${horses.length}頭立て）を呼び出しました。`;
+      showStatusBanner("slotFeedback", `✅ 「${raceMeta.raceTitle}」（${horses.length}頭立て）を呼び出しました。`, false);
     }
   }
 
   function saveAsNewSlot() {
     if (savedSlots.length >= MAX_SLOTS) {
-      const fb = document.getElementById("slotFeedback");
-      fb.classList.add("warn");
-      fb.style.display = "block";
-      fb.textContent = `⚠️ 保存枠は最大${MAX_SLOTS}件までです。不要な枠を削除してから追加してください。`;
+      showStatusBanner("slotFeedback", `⚠️ 保存枠は最大${MAX_SLOTS}件までです。不要な枠を削除してから追加してください。`, true);
       return;
     }
     const newSlot = cloneCurrentSnapshot(null);
@@ -1576,19 +1577,13 @@
     savedSlots.unshift(newSlot);
     persistAllSlots(false);
     renderSavedSlots();
-    const fb = document.getElementById("slotFeedback");
-    fb.classList.remove("warn");
-    fb.style.display = "block";
-    fb.textContent = `➕ 新しい保存枠に「${raceMeta.raceTitle}」を追加しました（全${savedSlots.length}件保存中）。`;
+    showStatusBanner("slotFeedback", `➕ 新しい保存枠に「${raceMeta.raceTitle}」を追加しました（全${savedSlots.length}件保存中）。`, false);
   }
 
   function overwriteActiveSlot() {
     persistAllSlots(true);
     renderSavedSlots();
-    const fb = document.getElementById("slotFeedback");
-    fb.classList.remove("warn");
-    fb.style.display = "block";
-    fb.textContent = `💾 現在の保存枠「${raceMeta.raceTitle}」を最新状態で上書き保存しました。`;
+    showStatusBanner("slotFeedback", `💾 現在の保存枠「${raceMeta.raceTitle}」を最新状態で上書き保存しました。`, false);
   }
 
   function deleteSlot(slotId) {
@@ -1597,16 +1592,12 @@
     if (!targetSlot) return;
 
     if (savedSlots.length <= 1) {
-      const fb = document.getElementById("slotFeedback");
-      fb.classList.add("warn");
-      fb.style.display = "block";
-      fb.textContent = "⚠️ 最後の1件は削除できません。別レースを取り込むか初期値に戻してください。";
+      showStatusBanner("slotFeedback", "⚠️ 最後の1件は削除できません。別レースを取り込むか初期値に戻してください。", true);
       return;
     }
 
     const deletedTitle = (targetSlot.raceMeta && targetSlot.raceMeta.raceTitle) || "名称未設定レース";
-    const nextSlots = savedSlots.filter(s => s.id !== slotId);
-    savedSlots = nextSlots;
+    savedSlots = savedSlots.filter(s => s.id !== slotId);
 
     if (activeSlotId === slotId) {
       applySlotToWorkspace(savedSlots[0], false);
@@ -1615,10 +1606,7 @@
       renderSavedSlots();
     }
 
-    const fb = document.getElementById("slotFeedback");
-    fb.classList.remove("warn");
-    fb.style.display = "block";
-    fb.textContent = `🗑️ 「${deletedTitle}」の保存枠を削除しました（残り${savedSlots.length}件）。`;
+    showStatusBanner("slotFeedback", `🗑️ 「${deletedTitle}」の保存枠を削除しました（残り${savedSlots.length}件）。`, false);
   }
 
   function renderSavedSlots() {
@@ -1688,10 +1676,7 @@
     renderModes();
     updateModeDetails();
     renderActualHitJudgment(false);
-    const fb = document.getElementById("storageFeedback");
-    fb.classList.remove("warn");
-    fb.style.display = "block";
-    fb.textContent = "↩️ 現在の枠を初期サンプルデータに戻しました。";
+    showStatusBanner("storageFeedback", "↩️ 現在の枠を初期サンプルデータに戻しました。", false);
   }
 
   function exportCurrentJson() {
@@ -1708,10 +1693,7 @@
       navigator.clipboard.writeText(text).catch(() => {});
     }
     document.getElementById("rawTextInput").value = text;
-    const fb = document.getElementById("storageFeedback");
-    fb.classList.remove("warn");
-    fb.style.display = "block";
-    fb.textContent = "📋 現在のレースJSONをクリップボード＆貼り付け欄に出力しました。";
+    showStatusBanner("storageFeedback", "📋 現在のレースJSONをクリップボード＆貼り付け欄に出力しました。", false);
   }
 
   function syncRaceDisplay() {
@@ -2166,21 +2148,15 @@
 
   function parseJsonData() {
     const raw = document.getElementById("rawTextInput").value.trim();
-    const manualRaceDt = document.getElementById("manualRaceDateTimeInput").value.trim();
     const manualTrack = document.getElementById("manualTrackInput").value.trim();
-    const fb = document.getElementById("parseFeedback");
 
     if (!raw) {
-      fb.classList.add("warn");
-      fb.style.display = "block";
-      fb.textContent = "⚠️ 貼り付け欄が空です。AIが出力したJSONデータを貼り付けてください。";
+      showStatusBanner("parseFeedback", "⚠️ 貼り付け欄が空です。AIが出力したJSONデータを貼り付けてください。", true);
       return;
     }
 
     if (savedSlots.length >= MAX_SLOTS) {
-      fb.classList.add("warn");
-      fb.style.display = "block";
-      fb.textContent = `⚠️ 保存枠は最大${MAX_SLOTS}件までです。「保存済みレース一覧」から不要な枠を1件削除してから取り込んでください。`;
+      showStatusBanner("parseFeedback", `⚠️ 保存枠は最大${MAX_SLOTS}件までです。「保存済みレース一覧」から不要な枠を1件削除してから取り込んでください。`, true);
       return;
     }
 
@@ -2191,18 +2167,14 @@
 
     const jsonMatch = raw.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
-      fb.classList.add("warn");
-      fb.style.display = "block";
-      fb.textContent = "⚠️ JSON形式（{ ... }）が見つかりません。本機能はAIが出力したJSONデータのみを受け付けます。先にプロンプトをコピーしてAIにJSONを生成させてください。";
+      showStatusBanner("parseFeedback", "⚠️ JSON形式（{ ... }）が見つかりません。本機能はAIが出力したJSONデータのみを受け付けます。先にプロンプトをコピーしてAIにJSONを生成させてください。", true);
       return;
     }
 
     try {
       const obj = JSON.parse(jsonMatch[0]);
       if (!obj || !Array.isArray(obj.horses) || obj.horses.length < 2) {
-        fb.classList.add("warn");
-        fb.style.display = "block";
-        fb.textContent = "⚠️ JSON内の `horses` 配列に2頭以上の出走馬データが含まれている必要があります。";
+        showStatusBanner("parseFeedback", "⚠️ JSON内の `horses` 配列に2頭以上の出走馬データが含まれている必要があります。", true);
         return;
       }
 
@@ -2230,7 +2202,7 @@
 
       const nextMeta = {
         raceTitle: obj.raceTitle || selectedTitle,
-        raceDateTime: manualRaceDt || obj.raceDateTime || raceMeta.raceDateTime,
+        raceDateTime: obj.raceDateTime || raceMeta.raceDateTime,
         fetchedAt: obj.fetchedAt || formatNowTimestamp(),
         trackCondition: manualTrack || obj.trackCondition || "良（取得時点）",
         sourceNote: "AI出力JSONデータ取込済"
@@ -2251,13 +2223,13 @@
       }
 
       applySlotToWorkspace(newSlot, false);
-      fb.classList.remove("warn");
-      fb.style.display = "block";
-      fb.textContent = `✅ 新しい保存枠に「${nextMeta.raceTitle}」（${importedHorses.length}頭）を追加しました（全${savedSlots.length}件 ／ 調査: ${nextMeta.fetchedAt}）。`;
+      showStatusBanner(
+        "parseFeedback",
+        `🎉 取込完了！新しい保存枠に「${nextMeta.raceTitle}」（${importedHorses.length}頭立て）を追加しました（発走: ${nextMeta.raceDateTime} ／ 調査: ${nextMeta.fetchedAt} ／ 全${savedSlots.length}件）。`,
+        false
+      );
     } catch (e) {
-      fb.classList.add("warn");
-      fb.style.display = "block";
-      fb.textContent = "⚠️ JSONの構文エラーで読み込めませんでした。カンマや括弧の抜け漏れがないか確認してください。";
+      showStatusBanner("parseFeedback", "⚠️ JSONの構文エラーで読み込めませんでした。カンマや括弧の抜け漏れがないか確認してください。", true);
     }
   }
 
@@ -2585,7 +2557,11 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(promptText).catch(() => {});
       }
-      document.getElementById("copyFeedback").style.display = "block";
+      showStatusBanner(
+        "copyFeedback",
+        `🎉 コピー完了！「${raceName}」のAI調査プロンプトをクリップボードにコピーしました。AIに貼り付けてJSONを生成させてください。`,
+        false
+      );
     });
 
     document.getElementById("parseTextBtn").addEventListener("click", parseJsonData);
