@@ -69,6 +69,14 @@
     font-size: 0.75rem;
     font-weight: 700;
     cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .sound-btn.active-toggle {
+    background: var(--accent-gold);
+    color: #111;
+    border-color: var(--accent-gold);
+    font-weight: 900;
   }
 
   .current-race-bar {
@@ -176,6 +184,56 @@
     justify-content: space-between;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  details.fold-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  details.fold-box > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 11px 13px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(19, 42, 30, 0.9);
+  }
+
+  details.fold-box > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  details.fold-box > summary::after {
+    content: "▾ 開く";
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-sub);
+    background: #09160e;
+    border: 1px solid var(--border-color);
+    padding: 2px 8px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+
+  details.fold-box[open] > summary::after {
+    content: "▴ 閉じる";
+    color: var(--accent-gold);
+    border-color: var(--accent-gold-dark);
+  }
+
+  .fold-content {
+    padding: 12px;
+    border-top: 1px solid rgba(39, 78, 57, 0.65);
   }
 
   .card-box {
@@ -201,7 +259,7 @@
     font-weight: 700;
   }
 
-  select, input[type="text"], textarea {
+  select, input[type="text"], input[type="number"], textarea {
     width: 100%;
     background: #08120c;
     border: 1px solid var(--accent-gold-dark);
@@ -213,7 +271,7 @@
   }
 
   textarea {
-    height: 102px;
+    height: 96px;
     resize: vertical;
     font-size: 0.82rem;
   }
@@ -224,14 +282,20 @@
     gap: 8px;
   }
 
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
   .btn-ai-copy {
     width: 100%;
     background: linear-gradient(135deg, #2563eb, #1d4ed8);
     color: #fff;
     border: 1px solid #60a5fa;
     border-radius: 10px;
-    padding: 12px;
-    font-size: 0.9rem;
+    padding: 11px;
+    font-size: 0.88rem;
     font-weight: 800;
     cursor: pointer;
     touch-action: manipulation;
@@ -243,8 +307,8 @@
     border: 1px solid var(--accent-green);
     color: #fff;
     border-radius: 10px;
-    padding: 11px;
-    font-size: 0.88rem;
+    padding: 10px;
+    font-size: 0.86rem;
     font-weight: 800;
     cursor: pointer;
     touch-action: manipulation;
@@ -256,11 +320,95 @@
     border: 1px solid var(--border-color);
     color: var(--text-sub);
     border-radius: 10px;
-    padding: 11px;
+    padding: 10px;
     font-size: 0.84rem;
     font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
+  }
+
+  .btn-mini {
+    background: #0b1911;
+    border: 1px solid var(--accent-gold-dark);
+    color: var(--accent-gold);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .slot-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .slot-item {
+    background: #09160e;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .slot-item.active-slot {
+    border-color: var(--accent-gold);
+    background: linear-gradient(90deg, rgba(245,197,66,0.14), rgba(19,42,30,0.9));
+  }
+
+  .slot-main {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+
+  .slot-title {
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .slot-sub {
+    font-size: 0.7rem;
+    color: #b8d8c5;
+    margin-top: 2px;
+  }
+
+  .slot-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .btn-slot-load {
+    background: var(--accent-gold);
+    color: #111;
+    border: none;
+    border-radius: 7px;
+    padding: 6px 9px;
+    font-size: 0.73rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .btn-slot-del {
+    background: #241414;
+    color: #f39c9c;
+    border: 1px solid #693232;
+    border-radius: 7px;
+    padding: 6px 8px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    cursor: pointer;
   }
 
   .status-banner {
@@ -274,6 +422,48 @@
     display: none;
   }
 
+  .hit-box {
+    margin-top: 10px;
+    background: #09160e;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px;
+  }
+
+  .hit-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 8px;
+    background: #11251a;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+
+  .badge-hit {
+    background: rgba(46, 204, 113, 0.22);
+    color: #6ef5a8;
+    border: 1px solid var(--accent-green);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .badge-miss {
+    background: rgba(231, 76, 60, 0.16);
+    color: #f59b91;
+    border: 1px solid rgba(231, 76, 60, 0.6);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
   .horse-card {
     background: var(--bg-card);
     border: 1px solid var(--border-color);
@@ -283,6 +473,23 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .horse-card.compact {
+    padding: 8px 11px;
+    margin-bottom: 6px;
+    gap: 0;
+  }
+
+  .horse-card.compact .param-bars,
+  .horse-card.compact .horse-note {
+    display: none;
+  }
+
+  .horse-card.compact .mark-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
   }
 
   .hc-top {
@@ -367,14 +574,14 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .mode-card {
     background: var(--bg-card);
     border: 2px solid var(--border-color);
     border-radius: 12px;
-    padding: 12px 10px;
+    padding: 11px 10px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -387,13 +594,13 @@
     box-shadow: 0 0 14px rgba(245, 197, 66, 0.22);
   }
   .mode-name {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: var(--accent-gold);
     margin-bottom: 4px;
   }
   .mode-desc {
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     color: var(--text-sub);
     line-height: 1.35;
   }
@@ -403,8 +610,8 @@
     border: 1px solid var(--accent-gold-dark);
     color: var(--accent-gold);
     border-radius: 8px;
-    padding: 7px 6px;
-    font-size: 0.74rem;
+    padding: 6px;
+    font-size: 0.73rem;
     font-weight: 800;
     cursor: pointer;
     touch-action: manipulation;
@@ -427,7 +634,8 @@
     align-items: center;
     justify-content: space-between;
     padding: 9px 10px;
-    background: #0c1b13;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 8px;
     margin-bottom: 6px;
     font-size: 0.85rem;
@@ -539,9 +747,57 @@
     flex: 1;
     overflow-y: auto;
     padding: 14px;
-    max-width: 720px;
+    max-width: 780px;
     width: 100%;
     margin: 0 auto;
+  }
+
+  .matrix-scroll {
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: #09150e;
+  }
+
+  table.mode-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.73rem;
+    min-width: 620px;
+  }
+
+  table.mode-matrix th,
+  table.mode-matrix td {
+    padding: 7px 6px;
+    border-bottom: 1px solid rgba(39, 78, 57, 0.7);
+    text-align: center;
+  }
+
+  table.mode-matrix th {
+    background: #132a1e;
+    color: var(--accent-gold);
+    font-weight: 800;
+    position: sticky;
+    top: 0;
+  }
+
+  table.mode-matrix td.horse-col {
+    text-align: left;
+    font-weight: 800;
+    white-space: nowrap;
+    background: #0d1d14;
+    position: sticky;
+    left: 0;
+  }
+
+  .rank-pill-1 {
+    display: inline-block;
+    background: rgba(245, 197, 66, 0.25);
+    color: #ffd700;
+    border: 1px solid #f5c542;
+    border-radius: 6px;
+    padding: 1px 5px;
+    font-weight: 900;
   }
 
   .detail-rank-card {
@@ -719,7 +975,7 @@
   <div class="current-race-bar">
     <div class="crb-row-top">
       <div class="crb-left">
-        <span class="crb-badge">データ読込済</span>
+        <span class="crb-badge" id="globalSaveBadge">自動保存中</span>
         <span class="crb-title" id="globalRaceTitle">有馬記念（中山芝2500m）</span>
       </div>
       <span class="crb-count" id="globalRaceCount">8頭立て</span>
@@ -740,27 +996,50 @@
 
 <div class="container">
   <section class="screen active" id="screen-1">
-    <div class="sec-title">🔍 AI資料収集アシスト（高度調査プロンプト）</div>
-    <div class="card-box">
-      <div class="helper-desc">
-        レースを選択してプロンプトをコピーし、AIに貼り付けると、<strong>発走予定日時・データ調査日時・馬場状態・専門紙印・調教・実績・オッズ・SNS口コミ・展開</strong>を構造化して収集できます。
+    <details class="fold-box">
+      <summary>🗂️ 保存済みレース一覧（ワンタップ呼出・切替）</summary>
+      <div class="fold-content">
+        <div class="helper-desc" id="slotSummaryText">
+          ブラウザ内に複数のレースデータを別々に保存できます。下の枠をタップすると即座に切り替わります。
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn-sub" id="saveAsNewSlotBtn">➕ 新しい保存枠に追加</button>
+          <button type="button" class="btn-mini" id="overwriteActiveSlotBtn">💾 現在の枠に上書き保存</button>
+        </div>
+        <div class="slot-list" id="savedSlotsContainer"></div>
+        <div class="status-banner" id="slotFeedback"></div>
       </div>
-      <select id="raceSelect">
-        <option value="今週のメイン重賞（中央競馬G1/G2/G3）">📅 今週のメイン重賞（自動検索）</option>
-        <option value="有馬記念（中山芝2500m）">🏆 有馬記念（中山芝2500m）</option>
-        <option value="阪神ジュベナイルフィリーズ（阪神芝1600m）">🌸 阪神ジュベナイルF（阪神芝1600m）</option>
-        <option value="日本ダービー（東京芝2400m）">🌿 日本ダービー（東京芝2400m）</option>
-        <option value="ジャパンカップ（東京芝2400m）">🌐 ジャパンカップ（東京芝2400m）</option>
-        <option value="天皇賞・秋（東京芝2000m）">🍁 天皇賞・秋（東京芝2000m）</option>
-        <option value="宝塚記念（阪神芝2200m）">☀️ 宝塚記念（阪神芝2200m）</option>
-        <option value="CUSTOM">✍️ その他（下の欄にレース名を自由入力）</option>
-      </select>
-      <input type="text" id="customRaceInput" placeholder="例：カペラステークス（中山ダ1200m）、東京大賞典 など" style="display:none;">
-      <button type="button" class="btn-ai-copy" id="copyPromptBtn">📋 このレースのAI調査プロンプトをコピー</button>
-      <div class="status-banner" id="copyFeedback">
-        ✅ コピー完了！AIチャットに貼り付けて送信し、返ってきたJSONまたは出馬表テキストを下の枠に貼り付けてください。
+    </details>
+
+    <details class="fold-box">
+      <summary>🔍 AI調査プロンプト＆JSONバックアップ</summary>
+      <div class="fold-content">
+        <div class="helper-desc">
+          レースを選択してプロンプトをコピーし、AIに貼り付けると、<strong>発走予定日時・データ調査日時・馬場状態・専門紙印・調教・実績・オッズ・SNS口コミ・展開</strong>を構造化して収集できます。
+        </div>
+        <select id="raceSelect">
+          <option value="今週のメイン重賞（中央競馬G1/G2/G3）">📅 今週のメイン重賞（自動検索）</option>
+          <option value="有馬記念（中山芝2500m）">🏆 有馬記念（中山芝2500m）</option>
+          <option value="阪神ジュベナイルフィリーズ（阪神芝1600m）">🌸 阪神ジュベナイルF（阪神芝1600m）</option>
+          <option value="日本ダービー（東京芝2400m）">🌿 日本ダービー（東京芝2400m）</option>
+          <option value="ジャパンカップ（東京芝2400m）">🌐 ジャパンカップ（東京芝2400m）</option>
+          <option value="天皇賞・秋（東京芝2000m）">🍁 天皇賞・秋（東京芝2000m）</option>
+          <option value="宝塚記念（阪神芝2200m）">☀️ 宝塚記念（阪神芝2200m）</option>
+          <option value="CUSTOM">✍️ その他（下の欄にレース名を自由入力）</option>
+        </select>
+        <input type="text" id="customRaceInput" placeholder="例：カペラステークス（中山ダ1200m）、東京大賞典 など" style="display:none;">
+        <button type="button" class="btn-ai-copy" id="copyPromptBtn">📋 このレースのAI調査プロンプトをコピー</button>
+        <div class="status-banner" id="copyFeedback">
+          ✅ コピー完了！AIチャットに貼り付けて送信し、返ってきたJSONまたは出馬表テキストを下の枠に貼り付けてください。
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <button type="button" class="btn-mini" id="exportJsonBtn">📋 現在のレースJSONをコピー</button>
+          <button type="button" class="btn-mini" id="resetDefaultBtn">↩️ 初期サンプルに戻す</button>
+        </div>
+        <div class="status-banner" id="storageFeedback"></div>
       </div>
-    </div>
+    </details>
 
     <div class="sec-title">📥 AI分析データ・新聞記事の貼り付け</div>
     <div class="card-box">
@@ -781,14 +1060,17 @@
       <textarea id="rawTextInput" placeholder="AIが出力したJSONデータ、または新聞・出馬表テキスト（馬番・馬名・オッズ・脚質・印など）を貼り付けて「取り込む」を押してください。"></textarea>
       <div class="grid-2">
         <button type="button" class="btn-sub" id="parseTextBtn">📥 資料データを取り込む</button>
-        <button type="button" class="btn-clear" id="clearTextBtn">クリア</button>
+        <button type="button" class="btn-clear" id="clearTextBtn">入力欄クリア</button>
       </div>
       <div class="status-banner" id="parseFeedback"></div>
     </div>
 
     <div class="sec-title">
-      <span>出走馬データ（印をタップで変更可）</span>
-      <span style="font-size:0.72rem; color:var(--text-sub);" id="listMetaBadge">発走予定: 2026/12/27 15:25 ／ 調査: 2026/12/13 08:00</span>
+      <div>
+        <span>出走馬データ（印をタップで変更可）</span>
+        <div style="font-size:0.7rem; color:var(--text-sub); font-weight:600;" id="listMetaBadge">発走予定: 2026/12/27 15:25 ／ 調査: 2026/12/13 08:00</div>
+      </div>
+      <button type="button" class="sound-btn" id="toggleCompactCardsBtn">📋 簡易表示に切替</button>
     </div>
     <div id="horseListContainer"></div>
   </section>
@@ -796,7 +1078,7 @@
   <section class="screen" id="screen-2">
     <div class="sec-title">
       <span>どの「重視パターン」で予想しますか？</span>
-      <button type="button" class="sound-btn" id="openCurrentDetailBtn">📊 分析詳細ページ</button>
+      <button type="button" class="sound-btn" id="openCurrentDetailBtn">📊 6モード比較・詳細</button>
     </div>
     <div class="mode-grid" id="modeGridContainer"></div>
 
@@ -805,6 +1087,34 @@
 
     <div class="sec-title">AI算出・勝利期待値プレビュー（上位馬）</div>
     <div id="previewContainer"></div>
+
+    <details class="fold-box" id="actualResultFold" style="margin-top:12px;">
+      <summary>🎯 実際のレース結果（1着〜3着）の的中判定</summary>
+      <div class="fold-content">
+        <div class="helper-desc">
+          実際のレース結果が出たら、1着・2着・3着の<strong>馬番</strong>を入力してください。選択中モードの推奨買い目や全6モードの的中状況を確認できます。
+        </div>
+        <div class="grid-3">
+          <div>
+            <label class="field-label" for="actualRank1Input">🥇 1着 馬番</label>
+            <input type="number" id="actualRank1Input" min="1" max="18" placeholder="例: 2">
+          </div>
+          <div>
+            <label class="field-label" for="actualRank2Input">🥈 2着 馬番</label>
+            <input type="number" id="actualRank2Input" min="1" max="18" placeholder="例: 5">
+          </div>
+          <div>
+            <label class="field-label" for="actualRank3Input">🥉 3着 馬番</label>
+            <input type="number" id="actualRank3Input" min="1" max="18" placeholder="例: 4">
+          </div>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn-sub" id="judgeActualResultBtn">🎯 的中判定する</button>
+          <button type="button" class="btn-clear" id="clearActualResultBtn">結果入力をクリア</button>
+        </div>
+        <div class="hit-box" id="actualHitResultBox" style="display:none;"></div>
+      </div>
+    </details>
   </section>
 </div>
 
@@ -812,11 +1122,11 @@
   <button type="button" class="btn-primary" id="mainActionBtn">次へ：予想重視モードを選ぶ ➔</button>
 </div>
 
-<!-- モード別・全画面分析詳細ページ -->
+<!-- モード別・全画面分析詳細ページ（6モード一覧比較＋モード別詳細） -->
 <div id="detail-overlay">
   <div class="detail-header">
     <div>
-      <div class="detail-header-title" id="detailHeaderTitle">📊 モード別・詳細分析レポート</div>
+      <div class="detail-header-title" id="detailHeaderTitle">📊 6モード一覧比較＆詳細分析</div>
       <div style="font-size:0.71rem; color:#b8d8c5;" id="detailMetaLine">発走予定: 2026/12/27 15:25 ／ データ調査: 2026/12/13 08:00</div>
     </div>
     <button type="button" class="btn-close-detail" id="closeDetailBtn">✕ 閉じる</button>
@@ -852,7 +1162,7 @@
     <div class="podium-list" id="podiumContainer"></div>
     <div class="card-box" id="analysisContainer"></div>
 
-    <button type="button" class="btn-ai-copy" id="openResultDetailBtn" style="margin-bottom:8px;">📊 このモードの分析詳細ページを開く</button>
+    <button type="button" class="btn-ai-copy" id="openResultDetailBtn" style="margin-bottom:8px;">📊 6モード一覧比較・分析詳細を開く</button>
 
     <div class="result-actions">
       <button type="button" class="btn-retry" id="retryRaceBtn">🔄 もう一度レースする</button>
@@ -863,12 +1173,16 @@
 
 <script>
 (function() {
+  const STORAGE_KEY_V3 = "keiba_ai_sim_multi_v3";
+  const MAX_SLOTS = 10;
+
   const DEFAULT_DATA = {
     raceTitle: "有馬記念（中山芝2500m）",
     raceDateTime: "2026/12/27 15:25",
     fetchedAt: "2026/12/13 08:00",
     trackCondition: "芝・良",
     sourceNote: "既定分析データ（AI調査データ貼付で最新化可）",
+    actualResult: { r1: "", r2: "", r3: "" },
     horses: [
       {
         num: 1, waku: 1, name: "シャフリヤール", odds: 14.2, style: "先行", mark: "△",
@@ -937,10 +1251,75 @@
     ]
   };
 
+  const SAMPLE_SLOT_2 = {
+    id: "slot_sample_2",
+    updatedAt: "2026/12/13 08:15",
+    selectedModeId: "balanced",
+    actualResult: { r1: "", r2: "", r3: "" },
+    raceMeta: {
+      raceTitle: "阪神ジュベナイルフィリーズ（阪神芝1600m）",
+      raceDateTime: "2026/12/13 15:40",
+      fetchedAt: "2026/12/13 08:15",
+      trackCondition: "芝・良",
+      sourceNote: "保存サンプル2"
+    },
+    horses: [
+      {
+        num: 1, waku: 1, name: "アルマヴェローチェ", odds: 3.1, style: "先行", mark: "◎",
+        pro: 92, stat: 90, oddsScore: 91, buzz: 88, pace: 87,
+        proMemo: "マイルの折り合いと坂路の切れ味をトラックマンが高評価",
+        statMemo: "阪神外回りマイルでの先行力と終い持続力が光る",
+        buzzMemo: "「内枠先行で崩れにくそう」と支持が広がる注目馬",
+        paceMemo: "1枠から好位インを確保し、直線入り口でスムーズに抜け出せる"
+      },
+      {
+        num: 2, waku: 2, name: "ブラウンラチェット", odds: 4.5, style: "差し", mark: "○",
+        pro: 89, stat: 88, oddsScore: 85, buzz: 86, pace: 83,
+        proMemo: "仕上がり良好で瞬発力勝負に強いと専門紙で対抗評価",
+        statMemo: "重賞実績と上がり3Fの安定感が上位水準",
+        buzzMemo: "「直線で外に出せれば突き抜ける」との声が多い",
+        paceMemo: "中団内〜中目で脚を温存し、4角から進路を作る形が理想"
+      },
+      {
+        num: 3, waku: 4, name: "コートアリシアン", odds: 5.8, style: "追込", mark: "▲",
+        pro: 85, stat: 86, oddsScore: 80, buzz: 84, pace: 79,
+        proMemo: "末脚の破壊力は世代上位、ペースが流れれば一気に浮上",
+        statMemo: "東京・阪神の長い直線で鋭い伸び脚を発揮するデータ",
+        buzzMemo: "「展開がハマった時の爆発力が魅力」とSNSで人気",
+        paceMemo: "後方から構える形になるため、前がやり合う流れが欲しい"
+      },
+      {
+        num: 4, waku: 6, name: "テリオスララ", odds: 11.4, style: "逃げ", mark: "△",
+        pro: 78, stat: 77, oddsScore: 72, buzz: 82, pace: 90,
+        proMemo: "スピード能力が高くハナを切れればしぶとさを見せる",
+        statMemo: "先行粘り込み型でマイペースに持ち込めるかが鍵",
+        buzzMemo: "「単騎なら残り目がある」と穴候補として注目",
+        paceMemo: "淀みないペースで先手を奪えれば後続の脚を削げる"
+      },
+      {
+        num: 5, waku: 7, name: "ミストレス", odds: 16.8, style: "先行", mark: "△",
+        pro: 75, stat: 76, oddsScore: 66, buzz: 79, pace: 84,
+        proMemo: "馬体のバランスが良く好位から渋太く脚を使える",
+        statMemo: "マイル適性あり、圏内争いに加わる力は十分",
+        buzzMemo: "「ヒモ穴で押さえておきたい」という声が一定数ある",
+        paceMemo: "先行集団の後ろで流れに乗り、粘り込みを狙う立ち回り"
+      },
+      {
+        num: 6, waku: 8, name: "ビップデイジー", odds: 8.2, style: "差し", mark: "△",
+        pro: 83, stat: 82, oddsScore: 77, buzz: 80, pace: 81,
+        proMemo: "調教の動きが良く距離延長でも対応可能と評価",
+        statMemo: "堅実な末脚があり、好位〜中団から差を詰められる",
+        buzzMemo: "「外枠でも自分のリズムで運べれば」と堅実派が注目",
+        paceMemo: "中団外目からスムーズに加速できれば直線で迫れる"
+      }
+    ]
+  };
+
   const MODES = [
     {
       id: "balanced",
       name: "⚖️ 総合判断重視",
+      shortName: "総合",
       desc: "専門紙・実績・オッズ・口コミ・展開をバランス良く統合する王道分析",
       strategy: "極端な偏りを避け、基礎能力・当日の人気信頼度・展開適性を総合スコア化して最も勝率と再現性の高い軸馬を導きます。",
       weights: { pro: 30, stat: 30, oddsScore: 20, buzz: 10, pace: 10 },
@@ -949,6 +1328,7 @@
     {
       id: "serious",
       name: "🎯 本気で狙う重視",
+      shortName: "本気",
       desc: "SNSの噂や過剰人気を排し、客観データとプロ調教評価のみで堅実に仕留める",
       strategy: "一時的な話題性やオッズの過熱を切り離し、過去の走破データ（実績）とプロの追い切り評価の2軸だけで実力上位馬を厳選します。",
       weights: { pro: 40, stat: 45, oddsScore: 0, buzz: 0, pace: 15 },
@@ -957,6 +1337,7 @@
     {
       id: "expert",
       name: "📰 専門家・新聞重視",
+      shortName: "新聞",
       desc: "トラックマンの印と厩舎・調教気配を最大限に信頼する玄人モード",
       strategy: "現場で調教時計や馬体の張りを見ている専門記者・トラックマンの評価に60%の重みを置き、仕上げの良さと展開適性を重視します。",
       weights: { pro: 60, stat: 20, oddsScore: 0, buzz: 0, pace: 20 },
@@ -965,6 +1346,7 @@
     {
       id: "odds",
       name: "💹 オッズ・人気重視",
+      shortName: "オッズ",
       desc: "「オッズにすべてが表れる」大衆の支持率と資金集中度を最重視",
       strategy: "市場全体の投票資金が集まる単勝オッズの信頼度を60%反映し、大穴への過度な期待を抑えて上位人気馬の決着力を重視します。",
       weights: { pro: 15, stat: 25, oddsScore: 60, buzz: 0, pace: 0 },
@@ -973,6 +1355,7 @@
     {
       id: "buzz",
       name: "💬 口コミ・SNS重視",
+      shortName: "口コミ",
       desc: "現地パドック気配やネットの鋭い穴予想・SNS熱量を重視",
       strategy: "数字に表れにくい直前のパドック気配や、ファン・アマチュア分析家の注目度（口コミ熱55%）を展開適性と組み合わせて評価します。",
       weights: { pro: 20, stat: 0, oddsScore: 0, buzz: 55, pace: 25 },
@@ -981,6 +1364,7 @@
     {
       id: "upset",
       name: "💣 一発狙い・大穴重視",
+      shortName: "大穴",
       desc: "人気馬に割引補正をかけ、展開がハマる伏兵の激走に賭ける波乱モード",
       strategy: "単勝4倍未満の人気馬に割引補正をかける一方、単勝10倍以上の伏兵で展開適性（40%）と口コミ気配（30%）が高い馬へ大幅加点します。",
       weights: { pro: 15, stat: 15, oddsScore: 0, buzz: 30, pace: 40 },
@@ -1001,6 +1385,10 @@
 
   const MARKS = ["◎", "○", "▲", "△", "無"];
   let currentStep = 1;
+  let activeSlotId = "slot_default_1";
+  let savedSlots = [];
+  let isCompactCards = false;
+  let actualResult = { r1: "", r2: "", r3: "" };
   let raceMeta = {
     raceTitle: DEFAULT_DATA.raceTitle,
     raceDateTime: DEFAULT_DATA.raceDateTime,
@@ -1021,6 +1409,271 @@
     return `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
 
+  function findHorseByNum(num) {
+    const n = Number(num);
+    if (!n) return null;
+    return horses.find(h => Number(h.num) === n) || { num: n, name: `${n}番馬` };
+  }
+
+  function cloneCurrentSnapshot(slotId) {
+    return {
+      id: slotId || ("slot_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+      updatedAt: formatNowTimestamp(),
+      selectedModeId,
+      actualResult: Object.assign({}, actualResult),
+      raceMeta: Object.assign({}, raceMeta),
+      horses: horses.map(h => Object.assign({}, h))
+    };
+  }
+
+  function persistAllSlots(syncActiveSlot) {
+    try {
+      if (syncActiveSlot) {
+        const idx = savedSlots.findIndex(s => s.id === activeSlotId);
+        const snap = cloneCurrentSnapshot(activeSlotId);
+        if (idx >= 0) savedSlots[idx] = snap;
+        else savedSlots.unshift(snap);
+      }
+      if (savedSlots.length > MAX_SLOTS) {
+        savedSlots = savedSlots.slice(0, MAX_SLOTS);
+      }
+      localStorage.setItem(STORAGE_KEY_V3, JSON.stringify({
+        activeSlotId,
+        isCompactCards,
+        slots: savedSlots
+      }));
+      document.getElementById("globalSaveBadge").textContent = `保存済(${savedSlots.length}件)`;
+    } catch (e) {}
+  }
+
+  function updateCompactToggleUI() {
+    const btn = document.getElementById("toggleCompactCardsBtn");
+    if (!btn) return;
+    btn.textContent = isCompactCards ? "📄 詳細表示に戻す" : "📋 簡易表示に切替";
+    btn.classList.toggle("active-toggle", isCompactCards);
+  }
+
+  function toggleCompactCards() {
+    isCompactCards = !isCompactCards;
+    updateCompactToggleUI();
+    renderHorseList();
+    persistAllSlots(false);
+  }
+
+  function loadMultiStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_V3);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (typeof parsed.isCompactCards === "boolean") {
+          isCompactCards = parsed.isCompactCards;
+        }
+        if (parsed && Array.isArray(parsed.slots) && parsed.slots.length > 0) {
+          savedSlots = parsed.slots;
+          activeSlotId = parsed.activeSlotId || parsed.slots[0].id;
+          const curSlot = savedSlots.find(s => s.id === activeSlotId) || savedSlots[0];
+          updateCompactToggleUI();
+          applySlotToWorkspace(curSlot, false);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    const slot1 = {
+      id: "slot_default_1",
+      updatedAt: DEFAULT_DATA.fetchedAt,
+      selectedModeId: "balanced",
+      actualResult: { r1: "", r2: "", r3: "" },
+      raceMeta: Object.assign({}, {
+        raceTitle: DEFAULT_DATA.raceTitle,
+        raceDateTime: DEFAULT_DATA.raceDateTime,
+        fetchedAt: DEFAULT_DATA.fetchedAt,
+        trackCondition: DEFAULT_DATA.trackCondition,
+        sourceNote: DEFAULT_DATA.sourceNote
+      }),
+      horses: DEFAULT_DATA.horses.map(h => Object.assign({}, h))
+    };
+    const slot2 = Object.assign({}, SAMPLE_SLOT_2, {
+      actualResult: { r1: "", r2: "", r3: "" },
+      raceMeta: Object.assign({}, SAMPLE_SLOT_2.raceMeta),
+      horses: SAMPLE_SLOT_2.horses.map(h => Object.assign({}, h))
+    });
+    savedSlots = [slot1, slot2];
+    activeSlotId = slot1.id;
+    updateCompactToggleUI();
+    applySlotToWorkspace(slot1, false);
+    persistAllSlots(false);
+  }
+
+  function applySlotToWorkspace(slot, showBanner) {
+    if (!slot) return;
+    activeSlotId = slot.id;
+    raceMeta = Object.assign({}, slot.raceMeta);
+    horses = slot.horses.map(h => Object.assign({}, h));
+    selectedModeId = MODES.some(m => m.id === slot.selectedModeId) ? slot.selectedModeId : "balanced";
+    detailModeId = selectedModeId;
+    actualResult = Object.assign({ r1: "", r2: "", r3: "" }, slot.actualResult || {});
+
+    document.getElementById("manualRaceDateTimeInput").value = raceMeta.raceDateTime || "";
+    document.getElementById("manualFetchedAtInput").value = raceMeta.fetchedAt || "";
+    document.getElementById("manualTrackInput").value = raceMeta.trackCondition || "";
+    document.getElementById("actualRank1Input").value = actualResult.r1 || "";
+    document.getElementById("actualRank2Input").value = actualResult.r2 || "";
+    document.getElementById("actualRank3Input").value = actualResult.r3 || "";
+
+    if (actualResult.r1 || actualResult.r2 || actualResult.r3) {
+      document.getElementById("actualResultFold").open = true;
+    }
+
+    syncRaceDisplay();
+    renderSavedSlots();
+    renderHorseList();
+    renderModes();
+    updateModeDetails();
+    renderActualHitJudgment(false);
+    persistAllSlots(false);
+
+    if (showBanner) {
+      const fb = document.getElementById("slotFeedback");
+      fb.style.display = "block";
+      fb.textContent = `✅ 「${raceMeta.raceTitle}」（${horses.length}頭立て）を呼び出しました。`;
+    }
+  }
+
+  function saveAsNewSlot() {
+    if (savedSlots.length >= MAX_SLOTS) {
+      const fb = document.getElementById("slotFeedback");
+      fb.style.display = "block";
+      fb.textContent = `⚠️ 保存枠は最大${MAX_SLOTS}件までです。不要な枠を削除してから追加してください。`;
+      return;
+    }
+    const newSlot = cloneCurrentSnapshot(null);
+    activeSlotId = newSlot.id;
+    savedSlots.unshift(newSlot);
+    persistAllSlots(false);
+    renderSavedSlots();
+    const fb = document.getElementById("slotFeedback");
+    fb.style.display = "block";
+    fb.textContent = `➕ 新しい保存枠に「${raceMeta.raceTitle}」を追加しました（全${savedSlots.length}件保存中）。`;
+  }
+
+  function overwriteActiveSlot() {
+    persistAllSlots(true);
+    renderSavedSlots();
+    const fb = document.getElementById("slotFeedback");
+    fb.style.display = "block";
+    fb.textContent = `💾 現在の保存枠「${raceMeta.raceTitle}」を最新状態で上書き保存しました。`;
+  }
+
+  function deleteSlot(slotId) {
+    if (savedSlots.length <= 1) {
+      const fb = document.getElementById("slotFeedback");
+      fb.style.display = "block";
+      fb.textContent = "⚠️ 最後の1件は削除できません。別レースを取り込むか初期値に戻してください。";
+      return;
+    }
+    savedSlots = savedSlots.filter(s => s.id !== slotId);
+    if (activeSlotId === slotId) {
+      applySlotToWorkspace(savedSlots[0], false);
+    } else {
+      persistAllSlots(false);
+      renderSavedSlots();
+    }
+    const fb = document.getElementById("slotFeedback");
+    fb.style.display = "block";
+    fb.textContent = "🗑️ 保存枠を削除しました。";
+  }
+
+  function renderSavedSlots() {
+    const container = document.getElementById("savedSlotsContainer");
+    document.getElementById("slotSummaryText").textContent =
+      `保存件数: ${savedSlots.length} / ${MAX_SLOTS}件。呼び出したいレースの「呼出」またはタイトルをタップしてください。`;
+
+    container.innerHTML = savedSlots.map(s => {
+      const isAct = s.id === activeSlotId;
+      const hCount = Array.isArray(s.horses) ? s.horses.length : 0;
+      const rTitle = (s.raceMeta && s.raceMeta.raceTitle) || "名称未設定レース";
+      const rDt = (s.raceMeta && s.raceMeta.raceDateTime) || "-";
+      const fAt = (s.raceMeta && s.raceMeta.fetchedAt) || "-";
+      const ar = (s.actualResult && (s.actualResult.r1 || s.actualResult.r2 || s.actualResult.r3))
+        ? ` ／ 着順: ${s.actualResult.r1 || "-"}-${s.actualResult.r2 || "-"}-${s.actualResult.r3 || "-"}`
+        : "";
+      return `
+        <div class="slot-item ${isAct ? "active-slot" : ""}">
+          <div class="slot-main" data-load-slot="${s.id}">
+            <div class="slot-title">${isAct ? "▶ " : ""}${rTitle}（${hCount}頭）</div>
+            <div class="slot-sub">発走: ${rDt} ／ 調査: ${fAt}${ar}</div>
+          </div>
+          <div class="slot-actions">
+            <button type="button" class="btn-slot-load" data-load-slot="${s.id}">呼出</button>
+            <button type="button" class="btn-slot-del" data-del-slot="${s.id}">削除</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    container.querySelectorAll("[data-load-slot]").forEach(el => {
+      el.addEventListener("click", function() {
+        const sid = this.getAttribute("data-load-slot");
+        const target = savedSlots.find(x => x.id === sid);
+        if (target) applySlotToWorkspace(target, true);
+      });
+    });
+
+    container.querySelectorAll("[data-del-slot]").forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        deleteSlot(this.getAttribute("data-del-slot"));
+      });
+    });
+  }
+
+  function resetToDefaultData() {
+    raceMeta = {
+      raceTitle: DEFAULT_DATA.raceTitle,
+      raceDateTime: DEFAULT_DATA.raceDateTime,
+      fetchedAt: DEFAULT_DATA.fetchedAt,
+      trackCondition: DEFAULT_DATA.trackCondition,
+      sourceNote: DEFAULT_DATA.sourceNote
+    };
+    horses = DEFAULT_DATA.horses.map(h => Object.assign({}, h));
+    actualResult = { r1: "", r2: "", r3: "" };
+    selectedModeId = "balanced";
+    detailModeId = "balanced";
+    document.getElementById("actualRank1Input").value = "";
+    document.getElementById("actualRank2Input").value = "";
+    document.getElementById("actualRank3Input").value = "";
+    persistAllSlots(true);
+    syncRaceDisplay();
+    renderSavedSlots();
+    renderHorseList();
+    renderModes();
+    updateModeDetails();
+    renderActualHitJudgment(false);
+    const fb = document.getElementById("storageFeedback");
+    fb.style.display = "block";
+    fb.textContent = "↩️ 現在の枠を初期サンプルデータに戻しました。";
+  }
+
+  function exportCurrentJson() {
+    const jsonObj = {
+      raceTitle: raceMeta.raceTitle,
+      raceDateTime: raceMeta.raceDateTime,
+      fetchedAt: raceMeta.fetchedAt,
+      trackCondition: raceMeta.trackCondition,
+      actualResult,
+      horses
+    };
+    const text = JSON.stringify(jsonObj, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(() => {});
+    }
+    document.getElementById("rawTextInput").value = text;
+    const fb = document.getElementById("storageFeedback");
+    fb.style.display = "block";
+    fb.textContent = "📋 現在のレースJSONをクリップボード＆入力欄に出力しました。";
+  }
+
   function syncRaceDisplay() {
     const countText = horses.length + "頭立て";
     document.getElementById("globalRaceTitle").textContent = raceMeta.raceTitle;
@@ -1028,7 +1681,7 @@
     document.getElementById("globalRaceDateTime").textContent = "🏁 発走予定: " + raceMeta.raceDateTime;
     document.getElementById("globalFetchedAt").textContent = "🔍 データ調査: " + raceMeta.fetchedAt;
     document.getElementById("globalTrackCond").textContent = "🌱 馬場: " + raceMeta.trackCondition;
-    document.getElementById("listMetaBadge").textContent = `発走予定: ${raceMeta.raceDateTime} ／ データ調査: ${raceMeta.fetchedAt}`;
+    document.getElementById("listMetaBadge").textContent = `発走予定: ${raceMeta.raceDateTime} ／ 調査: ${raceMeta.fetchedAt}`;
     document.getElementById("raceOverlayTitle").textContent = "🏇 " + raceMeta.raceTitle;
     document.getElementById("raceOverlayMeta").textContent = `発走予定: ${raceMeta.raceDateTime} ｜ 調査: ${raceMeta.fetchedAt} ｜ ${countText}`;
     document.getElementById("resRaceName").textContent = "🏇 " + raceMeta.raceTitle;
@@ -1048,6 +1701,7 @@
       btn.textContent = "次へ：予想重視モードを選ぶ ➔";
     } else if (step === 2) {
       updateModeDetails();
+      renderActualHitJudgment(false);
       btn.textContent = "🏇 全画面レース出走（予想開始）！";
     }
     window.scrollTo(0, 0);
@@ -1063,8 +1717,9 @@
 
   function renderHorseList() {
     const container = document.getElementById("horseListContainer");
+    const compactCls = isCompactCards ? " compact" : "";
     container.innerHTML = horses.map((h, i) => `
-      <div class="horse-card">
+      <div class="horse-card${compactCls}">
         <div class="hc-top">
           <div class="hc-left">
             <span class="waku-badge waku-${h.waku}">${h.num}</span>
@@ -1094,8 +1749,11 @@
         horses[idx].mark = next;
         if (next === "◎") horses[idx].pro = Math.min(99, horses[idx].pro + 5);
         if (next === "無") horses[idx].pro = Math.max(55, horses[idx].pro - 5);
+        persistAllSlots(true);
+        renderSavedSlots();
         renderHorseList();
         updateModeDetails();
+        renderActualHitJudgment(false);
       });
     });
   }
@@ -1140,6 +1798,102 @@
       .sort((a, b) => b.score - a.score);
   }
 
+  function renderActualHitJudgment(showAlertIfEmpty) {
+    const r1Raw = document.getElementById("actualRank1Input").value.trim();
+    const r2Raw = document.getElementById("actualRank2Input").value.trim();
+    const r3Raw = document.getElementById("actualRank3Input").value.trim();
+    const box = document.getElementById("actualHitResultBox");
+
+    const r1 = r1Raw ? Number(r1Raw) : null;
+    const r2 = r2Raw ? Number(r2Raw) : null;
+    const r3 = r3Raw ? Number(r3Raw) : null;
+
+    if (!r1 && !r2 && !r3) {
+      box.style.display = "none";
+      if (showAlertIfEmpty) {
+        box.style.display = "block";
+        box.innerHTML = `<div style="font-size:0.78rem; color:#f5c542;">⚠️ 1着〜3着の馬番を少なくとも1つ入力してください。</div>`;
+      }
+      return;
+    }
+
+    actualResult = { r1: r1Raw, r2: r2Raw, r3: r3Raw };
+    persistAllSlots(true);
+    renderSavedSlots();
+
+    const actualTop3 = [r1, r2, r3].filter(Boolean);
+    const h1Obj = r1 ? findHorseByNum(r1) : null;
+    const h2Obj = r2 ? findHorseByNum(r2) : null;
+    const h3Obj = r3 ? findHorseByNum(r3) : null;
+
+    const mode = MODES.find(m => m.id === selectedModeId) || MODES[0];
+    const ranked = calculateScoresForMode(selectedModeId);
+    const p1 = ranked[0];
+    const p2 = ranked[1];
+    const p3 = ranked[2];
+
+    const tanshoHit = Boolean(r1 && p1 && Number(p1.num) === r1);
+    const umarenHit = Boolean(r1 && r2 && p1 && p2 &&
+      [Number(p1.num), Number(p2.num)].sort((a, b) => a - b).join("-") === [r1, r2].sort((a, b) => a - b).join("-"));
+    const wideHit = Boolean(r1 && r3 && p1 && p3 &&
+      [Number(p1.num), Number(p3.num)].sort((a, b) => a - b).join("-") === [r1, r3].sort((a, b) => a - b).join("-"));
+    const sanrenHit = Boolean(r1 && r2 && r3 && p1 && p2 && p3 &&
+      [Number(p1.num), Number(p2.num), Number(p3.num)].sort((a, b) => a - b).join("-") === [r1, r2, r3].sort((a, b) => a - b).join("-"));
+
+    const p1ActualPos = p1 ? actualTop3.indexOf(Number(p1.num)) + 1 : 0;
+
+    const modeSummaryChips = MODES.map(m => {
+      const list = calculateScoresForMode(m.id);
+      const top = list[0];
+      const topIn3 = top && actualTop3.includes(Number(top.num));
+      const topWin = top && r1 && Number(top.num) === r1;
+      const mark = topWin ? "◎1着的中" : (topIn3 ? "◎3着内" : "◎圏外");
+      const style = topIn3 ? "color:#6ef5a8; border-color:var(--accent-green);" : "color:var(--text-sub); border-color:var(--border-color);";
+      return `<span class="bet-tag" style="${style}">${m.shortName}: ${top ? top.num + "番" : "-"}（${mark}）</span>`;
+    }).join("");
+
+    box.style.display = "block";
+    box.innerHTML = `
+      <div style="font-weight:900; color:var(--accent-gold); font-size:0.84rem; margin-bottom:6px;">
+        🏁 実レース結果：1着 ${h1Obj ? h1Obj.num + "番 " + h1Obj.name : "-"} ／ 2着 ${h2Obj ? h2Obj.num + "番 " + h2Obj.name : "-"} ／ 3着 ${h3Obj ? h3Obj.num + "番 " + h3Obj.name : "-"}
+      </div>
+      <div style="font-size:0.76rem; color:#c2e0ce; margin-bottom:8px;">
+        選択モード（<strong>${mode.name}</strong>）本命：${p1 ? p1.num + "番 " + p1.name + "（予想1位・期待勝率" + p1.winProb.toFixed(1) + "%）" : "-"}
+        ${p1ActualPos > 0 ? `→ <strong>実際の${p1ActualPos}着！</strong>` : r1 ? "→ 3着以内ならず" : ""}
+      </div>
+
+      <div class="hit-row">
+        <span><strong>本命単勝</strong>（${p1 ? p1.num + "番 " + p1.name : "-"}）</span>
+        <span class="${tanshoHit ? "badge-hit" : "badge-miss"}">${tanshoHit ? "✅ 的中" : (r1 ? "❌ 不的中" : "1着未入力")}</span>
+      </div>
+      <div class="hit-row">
+        <span><strong>馬連本線</strong>（${p1 && p2 ? [p1.num, p2.num].sort((a,b)=>a-b).join(" - ") : "-"}）</span>
+        <span class="${umarenHit ? "badge-hit" : "badge-miss"}">${umarenHit ? "✅ 的中" : ((r1 && r2) ? "❌ 不的中" : "1・2着入力で判定")}</span>
+      </div>
+      <div class="hit-row">
+        <span><strong>穴ワイド</strong>（${p1 && p3 ? [p1.num, p3.num].sort((a,b)=>a-b).join(" - ") : "-"}）</span>
+        <span class="${wideHit ? "badge-hit" : "badge-miss"}">${wideHit ? "✅ 的中" : ((r1 && r3) ? "❌ 不的中" : "1・3着入力で判定")}</span>
+      </div>
+      <div class="hit-row">
+        <span><strong>3連複軸1頭</strong>（${p1 && p2 && p3 ? [p1.num, p2.num, p3.num].sort((a,b)=>a-b).join(" - ") : "-"}）</span>
+        <span class="${sanrenHit ? "badge-hit" : "badge-miss"}">${sanrenHit ? "✅ 的中" : ((r1 && r2 && r3) ? "❌ 不的中" : "1〜3着入力で判定")}</span>
+      </div>
+
+      <div style="font-size:0.74rem; font-weight:800; color:var(--accent-gold); margin-top:8px;">📊 全6モードの本命馬・着順一致チェック</div>
+      <div class="bet-tags">${modeSummaryChips}</div>
+    `;
+  }
+
+  function clearActualResult() {
+    actualResult = { r1: "", r2: "", r3: "" };
+    document.getElementById("actualRank1Input").value = "";
+    document.getElementById("actualRank2Input").value = "";
+    document.getElementById("actualRank3Input").value = "";
+    document.getElementById("actualHitResultBox").style.display = "none";
+    persistAllSlots(true);
+    renderSavedSlots();
+  }
+
   function renderModes() {
     const grid = document.getElementById("modeGridContainer");
     grid.innerHTML = MODES.map(m => `
@@ -1155,8 +1909,10 @@
     grid.querySelectorAll("[data-mode-id]").forEach(card => {
       card.addEventListener("click", function() {
         selectedModeId = this.getAttribute("data-mode-id");
+        persistAllSlots(true);
         renderModes();
         updateModeDetails();
+        renderActualHitJudgment(false);
       });
     });
 
@@ -1165,8 +1921,11 @@
         e.stopPropagation();
         const mId = this.getAttribute("data-detail-mode");
         selectedModeId = mId;
+        detailModeId = mId;
+        persistAllSlots(true);
         renderModes();
         updateModeDetails();
+        renderActualHitJudgment(false);
         openDetailPage(mId);
       });
     });
@@ -1214,6 +1973,60 @@
     document.getElementById("detail-overlay").classList.remove("active");
   }
 
+  function buildAllModesMatrixHtml() {
+    const modeRankMaps = {};
+    MODES.forEach(m => {
+      const list = calculateScoresForMode(m.id);
+      const map = {};
+      list.forEach((h, i) => {
+        map[h.num] = { rank: i + 1, winProb: h.winProb };
+      });
+      modeRankMaps[m.id] = map;
+    });
+
+    const headerCells = MODES.map(m =>
+      `<th>${m.shortName}<br><span style="font-size:0.64rem; font-weight:600; color:#c2e0ce;">順位 / 勝率</span></th>`
+    ).join("");
+
+    const bodyRows = horses.map(h => {
+      const cols = MODES.map(m => {
+        const info = modeRankMaps[m.id][h.num] || { rank: "-", winProb: 0 };
+        const rankCls = info.rank === 1 ? ' class="rank-pill-1"' : "";
+        return `<td><span${rankCls}>${info.rank}位</span><br><span style="color:#dcebe2;">${info.winProb.toFixed(1)}%</span></td>`;
+      }).join("");
+
+      return `
+        <tr>
+          <td class="horse-col">
+            <span class="waku-badge waku-${h.waku}" style="width:20px;height:20px;font-size:0.72rem;margin-right:4px;">${h.num}</span>
+            ${h.name}
+          </td>
+          ${cols}
+        </tr>
+      `;
+    }).join("");
+
+    return `
+      <div class="card-box">
+        <div style="font-weight:900; color:var(--accent-gold); margin-bottom:4px;">📋 全6モード・順位＆期待勝率 一覧比較</div>
+        <div class="helper-desc" style="margin-bottom:8px;">
+          横スクロールで全6モード（総合・本気・新聞・オッズ・口コミ・大穴）の順位と期待勝率を比較できます。モードごとの狙いの違いが一目で分かります。
+        </div>
+        <div class="matrix-scroll">
+          <table class="mode-matrix">
+            <thead>
+              <tr>
+                <th style="text-align:left; left:0; z-index:2;">出走馬</th>
+                ${headerCells}
+              </tr>
+            </thead>
+            <tbody>${bodyRows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   function renderDetailPage() {
     const mode = MODES.find(m => m.id === detailModeId) || MODES[0];
     document.getElementById("detailHeaderTitle").textContent = "📊 " + mode.name + "：詳細分析";
@@ -1230,6 +2043,11 @@
     tabsEl.querySelectorAll("[data-switch-detail]").forEach(pill => {
       pill.addEventListener("click", function() {
         detailModeId = this.getAttribute("data-switch-detail");
+        selectedModeId = detailModeId;
+        persistAllSlots(true);
+        renderModes();
+        updateModeDetails();
+        renderActualHitJudgment(false);
         renderDetailPage();
       });
     });
@@ -1248,8 +2066,10 @@
 
     const bodyEl = document.getElementById("detailBodyContent");
     bodyEl.innerHTML = `
+      ${buildAllModesMatrixHtml()}
+
       <div class="card-box">
-        <div style="font-weight:900; color:var(--accent-gold); margin-bottom:4px;">🎯 このモードの分析ロジックと狙い方</div>
+        <div style="font-weight:900; color:var(--accent-gold); margin-bottom:4px;">🎯 ${mode.name} の分析ロジックと狙い方</div>
         <div style="font-size:0.82rem; color:#e5f2ea; margin-bottom:8px;">${mode.strategy}</div>
         <div style="font-size:0.76rem; color:var(--text-sub); background:#08120c; padding:8px; border-radius:8px;">
           重み配分：プロ新聞 <strong>${mode.weights.pro}%</strong> ／ 実績データ <strong>${mode.weights.stat}%</strong> ／ オッズ <strong>${mode.weights.oddsScore}%</strong> ／ 口コミSNS <strong>${mode.weights.buzz}%</strong> ／ 展開 <strong>${mode.weights.pace}%</strong>
@@ -1354,12 +2174,19 @@
           raceMeta.fetchedAt = manualFetched || obj.fetchedAt || formatNowTimestamp();
           raceMeta.trackCondition = manualTrack || obj.trackCondition || "良（取得時点）";
           raceMeta.sourceNote = "AI構造化JSONデータ取込済";
+          actualResult = { r1: "", r2: "", r3: "" };
+          document.getElementById("actualRank1Input").value = "";
+          document.getElementById("actualRank2Input").value = "";
+          document.getElementById("actualRank3Input").value = "";
 
+          persistAllSlots(true);
           syncRaceDisplay();
+          renderSavedSlots();
           renderHorseList();
           updateModeDetails();
+          renderActualHitJudgment(false);
           fb.style.display = "block";
-          fb.textContent = `✅ JSONから ${horses.length}頭 を取り込みました（発走予定: ${raceMeta.raceDateTime} ／ データ調査: ${raceMeta.fetchedAt}）。`;
+          fb.textContent = `✅ JSONから ${horses.length}頭 を取り込み・保存しました（発走予定: ${raceMeta.raceDateTime} ／ データ調査: ${raceMeta.fetchedAt}）。`;
           return;
         }
       } catch (e) {}
@@ -1412,12 +2239,19 @@
       raceMeta.fetchedAt = manualFetched || dateMatches[1] || formatNowTimestamp();
       raceMeta.trackCondition = manualTrack || (trackInText ? trackInText[0] : "良（取得時点）");
       raceMeta.sourceNote = "テキスト出馬表から取込済";
+      actualResult = { r1: "", r2: "", r3: "" };
+      document.getElementById("actualRank1Input").value = "";
+      document.getElementById("actualRank2Input").value = "";
+      document.getElementById("actualRank3Input").value = "";
 
+      persistAllSlots(true);
       syncRaceDisplay();
+      renderSavedSlots();
       renderHorseList();
       updateModeDetails();
+      renderActualHitJudgment(false);
       fb.style.display = "block";
-      fb.textContent = `✅ テキストから ${horses.length}頭 を取り込みました（発走予定: ${raceMeta.raceDateTime} ／ データ調査: ${raceMeta.fetchedAt}）。`;
+      fb.textContent = `✅ テキストから ${horses.length}頭 を取り込み・保存しました（発走予定: ${raceMeta.raceDateTime} ／ データ調査: ${raceMeta.fetchedAt}）。`;
     } else {
       fb.style.display = "block";
       fb.textContent = "⚠️ 馬番と馬名（例：1 ドウデュース 2.4倍 先行 ◎）を含む行を2頭以上貼り付けてください。";
@@ -1686,10 +2520,7 @@
   }
 
   function init() {
-    syncRaceDisplay();
-    renderHorseList();
-    renderModes();
-    updateModeDetails();
+    loadMultiStore();
 
     document.getElementById("mainActionBtn").addEventListener("click", handleMainAction);
     document.getElementById("tab-1").addEventListener("click", () => switchStep(1));
@@ -1702,6 +2533,16 @@
     document.getElementById("openCurrentDetailBtn").addEventListener("click", () => openDetailPage(selectedModeId));
     document.getElementById("openResultDetailBtn").addEventListener("click", () => openDetailPage(selectedModeId));
     document.getElementById("closeDetailBtn").addEventListener("click", closeDetailPage);
+
+    document.getElementById("toggleCompactCardsBtn").addEventListener("click", toggleCompactCards);
+
+    document.getElementById("saveAsNewSlotBtn").addEventListener("click", saveAsNewSlot);
+    document.getElementById("overwriteActiveSlotBtn").addEventListener("click", overwriteActiveSlot);
+    document.getElementById("exportJsonBtn").addEventListener("click", exportCurrentJson);
+    document.getElementById("resetDefaultBtn").addEventListener("click", resetToDefaultData);
+
+    document.getElementById("judgeActualResultBtn").addEventListener("click", () => renderActualHitJudgment(true));
+    document.getElementById("clearActualResultBtn").addEventListener("click", clearActualResult);
 
     document.getElementById("raceSelect").addEventListener("change", function() {
       document.getElementById("customRaceInput").style.display = this.value === "CUSTOM" ? "block" : "none";
