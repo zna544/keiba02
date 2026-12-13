@@ -6,15 +6,19 @@
 <title>極・競馬AI予想シミュレーター</title>
 <style>
   :root {
-    --bg-dark: #0b1911;
-    --bg-card: #132a1e;
+    --bg-dark: #09160e;
+    --bg-card: #12281c;
+    --bg-card-hover: #173324;
     --bg-card-light: #1b3b2a;
     --accent-gold: #f5c542;
-    --accent-gold-dark: #c99716;
+    --accent-gold-bright: #ffe073;
+    --accent-gold-dark: #b88914;
     --accent-green: #2ecc71;
+    --accent-green-bright: #6ef5a8;
     --text-main: #f4f7f5;
     --text-sub: #a8c2b3;
-    --border-color: #274e39;
+    --text-muted: #759181;
+    --border-color: #264c38;
     --safe-top: env(safe-area-inset-top, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
   }
@@ -27,10 +31,10 @@
   body {
     margin: 0;
     padding: 0;
-    background-color: var(--bg-dark);
+    background: radial-gradient(circle at top, #10261a 0%, var(--bg-dark) 62%);
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-    line-height: 1.5;
+    line-height: 1.45;
     overflow-x: hidden;
     padding-top: var(--safe-top);
     padding-bottom: calc(96px + var(--safe-bottom));
@@ -41,7 +45,7 @@
     top: 0;
     z-index: 100;
     background: #07120c;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.6);
   }
 
   header {
@@ -55,7 +59,7 @@
 
   .app-title {
     font-size: 1.0rem;
-    font-weight: 800;
+    font-weight: 900;
     color: var(--accent-gold);
     letter-spacing: 0.03em;
   }
@@ -70,6 +74,7 @@
     font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
+    min-height: 30px;
   }
 
   .sound-btn.active-toggle {
@@ -80,7 +85,7 @@
   }
 
   .current-race-bar {
-    background: linear-gradient(90deg, #102a1c 0%, #193f2b 50%, #102a1c 100%);
+    background: linear-gradient(90deg, #0f291b 0%, #183c29 50%, #0f291b 100%);
     border-top: 1px solid rgba(245, 197, 66, 0.35);
     border-bottom: 2px solid var(--accent-gold-dark);
     padding: 7px 14px;
@@ -124,7 +129,7 @@
 
   .crb-count {
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--accent-gold);
     flex-shrink: 0;
   }
@@ -134,12 +139,12 @@
     color: #c2e0ce;
     display: flex;
     flex-wrap: wrap;
-    gap: 6px 12px;
+    gap: 4px 12px;
   }
 
   .step-nav {
     display: flex;
-    background: #09150e;
+    background: #08140d;
     border-bottom: 1px solid var(--border-color);
   }
 
@@ -163,7 +168,7 @@
   .container {
     max-width: 640px;
     margin: 0 auto;
-    padding: 14px;
+    padding: 12px 14px;
   }
 
   .screen {
@@ -174,7 +179,7 @@
   }
 
   .sec-title {
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     font-weight: 800;
     color: var(--accent-gold);
     margin: 14px 0 8px;
@@ -199,14 +204,15 @@
     list-style: none;
     cursor: pointer;
     padding: 11px 13px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 800;
     color: var(--accent-gold);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    background: rgba(19, 42, 30, 0.9);
+    background: rgba(18, 40, 28, 0.95);
+    min-height: 44px;
   }
 
   details.fold-box > summary::-webkit-details-marker {
@@ -233,7 +239,7 @@
 
   .fold-content {
     padding: 12px;
-    border-top: 1px solid rgba(39, 78, 57, 0.65);
+    border-top: 1px solid rgba(38, 76, 56, 0.75);
   }
 
   .sub-divider {
@@ -258,7 +264,7 @@
   }
 
   .helper-desc {
-    font-size: 0.78rem;
+    font-size: 0.77rem;
     color: var(--text-sub);
     margin-bottom: 10px;
     line-height: 1.45;
@@ -284,9 +290,9 @@
   }
 
   textarea {
-    height: 112px;
+    height: 108px;
     resize: vertical;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
@@ -309,10 +315,11 @@
     border: 1px solid #60a5fa;
     border-radius: 10px;
     padding: 11px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 800;
     cursor: pointer;
     touch-action: manipulation;
+    min-height: 42px;
   }
 
   .btn-sub {
@@ -322,10 +329,11 @@
     color: #fff;
     border-radius: 10px;
     padding: 10px;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
     font-weight: 800;
     cursor: pointer;
     touch-action: manipulation;
+    min-height: 40px;
   }
 
   .btn-clear {
@@ -335,10 +343,11 @@
     color: var(--text-sub);
     border-radius: 10px;
     padding: 10px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
     touch-action: manipulation;
+    min-height: 40px;
   }
 
   .btn-mini {
@@ -351,6 +360,7 @@
     font-weight: 800;
     cursor: pointer;
     width: 100%;
+    min-height: 40px;
   }
 
   .slot-list {
@@ -373,7 +383,7 @@
 
   .slot-item.active-slot {
     border-color: var(--accent-gold);
-    background: linear-gradient(90deg, rgba(245,197,66,0.14), rgba(19,42,30,0.9));
+    background: linear-gradient(90deg, rgba(245,197,66,0.14), rgba(18,40,28,0.92));
   }
 
   .slot-main {
@@ -408,10 +418,11 @@
     color: #111;
     border: none;
     border-radius: 7px;
-    padding: 6px 9px;
-    font-size: 0.73rem;
+    padding: 6px 10px;
+    font-size: 0.74rem;
     font-weight: 900;
     cursor: pointer;
+    min-height: 32px;
   }
 
   .btn-slot-del {
@@ -420,9 +431,10 @@
     border: 1px solid #693232;
     border-radius: 7px;
     padding: 6px 8px;
-    font-size: 0.73rem;
+    font-size: 0.74rem;
     font-weight: 700;
     cursor: pointer;
+    min-height: 32px;
   }
 
   .status-banner {
@@ -446,6 +458,244 @@
     color: #fff2be;
     font-weight: 700;
     box-shadow: 0 0 12px rgba(245, 197, 66, 0.22);
+  }
+
+  /* 並べ替えバー */
+  .sort-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .sort-btn {
+    background: #0d1d14;
+    border: 1px solid var(--border-color);
+    color: var(--text-sub);
+    border-radius: 8px;
+    height: 36px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 4px;
+  }
+
+  .sort-btn.active {
+    background: var(--accent-gold);
+    color: #111;
+    border-color: var(--accent-gold-bright);
+    font-weight: 900;
+  }
+
+  /* スリム出走馬カード＆タップ展開 */
+  .horse-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 7px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .horse-card.expanded {
+    border-color: var(--accent-gold-dark);
+    background: var(--bg-card-hover);
+  }
+
+  .hc-main-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+  }
+
+  .hc-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .waku-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.45);
+  }
+  .waku-1 { background: #ffffff; color: #111111; border: 1.5px solid #333; }
+  .waku-2 { background: #222222; color: #ffffff; border: 1.5px solid #888; }
+  .waku-3 { background: #e62e2e; color: #ffffff; border: 1.5px solid #ff8585; }
+  .waku-4 { background: #2468d8; color: #ffffff; border: 1.5px solid #8ab6ff; }
+  .waku-5 { background: #f2d024; color: #111111; border: 1.5px solid #5c4d00; }
+  .waku-6 { background: #229e45; color: #ffffff; border: 1.5px solid #7cf29d; }
+  .waku-7 { background: #f07d18; color: #ffffff; border: 1.5px solid #ffc085; }
+  .waku-8 { background: #f279a6; color: #111111; border: 1.5px solid #6e1838; }
+
+  .hc-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .hc-name-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .horse-name {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .style-pill {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 999px;
+    line-height: 1.35;
+    flex-shrink: 0;
+  }
+  .style-nige { background: rgba(230, 46, 46, 0.22); color: #ff8a8a; border: 1px solid rgba(230, 46, 46, 0.6); }
+  .style-senko { background: rgba(240, 125, 24, 0.22); color: #ffb775; border: 1px solid rgba(240, 125, 24, 0.6); }
+  .style-sashi { background: rgba(36, 104, 216, 0.25); color: #9bc0ff; border: 1px solid rgba(36, 104, 216, 0.65); }
+  .style-oikomi { background: rgba(168, 85, 247, 0.24); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.65); }
+
+  .horse-subline {
+    font-size: 0.73rem;
+    color: var(--text-sub);
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .odds-strong {
+    color: #e8f5ee;
+    font-weight: 800;
+  }
+
+  .expand-hint {
+    font-size: 0.68rem;
+    color: var(--text-muted);
+  }
+
+  .mark-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+    flex-shrink: 0;
+    touch-action: manipulation;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s ease;
+  }
+  .mark-btn:active { transform: scale(0.93); }
+  .mark-◎ { background: rgba(245, 197, 66, 0.24); border: 2px solid var(--accent-gold-bright); color: var(--accent-gold-bright); box-shadow: 0 0 10px rgba(245, 197, 66, 0.35); }
+  .mark-○ { background: rgba(46, 204, 113, 0.2); border: 2px solid var(--accent-green-bright); color: var(--accent-green-bright); }
+  .mark-▲ { background: rgba(56, 189, 248, 0.2); border: 2px solid #7dd3fc; color: #7dd3fc; }
+  .mark-△ { background: rgba(255, 255, 255, 0.1); border: 1.5px solid #cbd5e1; color: #f1f5f9; }
+  .mark-無 { background: #09150e; border: 1.5px solid #3c5c4a; color: var(--text-muted); font-size: 0.9rem; }
+
+  .param-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 3px;
+    background: #08130d;
+    padding: 5px 4px;
+    border-radius: 7px;
+    margin-top: 7px;
+    text-align: center;
+    cursor: pointer;
+  }
+  .p-cell span {
+    display: block;
+    font-size: 0.62rem;
+    color: var(--text-sub);
+    line-height: 1.2;
+  }
+  .p-cell strong {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: #e2ede7;
+  }
+  .p-cell.tier-high strong {
+    color: var(--accent-gold-bright);
+    font-weight: 900;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .p-cell.tier-mid strong {
+    color: var(--accent-green-bright);
+  }
+  .p-cell.tier-low strong {
+    color: var(--text-muted);
+  }
+
+  .horse-detail-drawer {
+    display: none;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(168, 194, 179, 0.3);
+  }
+  .horse-card.expanded .horse-detail-drawer {
+    display: block;
+  }
+
+  .quick-mark-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .qmark-btn {
+    height: 38px;
+    border-radius: 8px;
+    background: #08130d;
+    border: 1px solid var(--border-color);
+    color: var(--text-sub);
+    font-size: 0.92rem;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .qmark-btn.active {
+    background: var(--accent-gold);
+    color: #111;
+    border-color: var(--accent-gold-bright);
+  }
+
+  .memo-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 0.76rem;
+    color: #dcebe2;
+    background: #08130d;
+    padding: 8px;
+    border-radius: 8px;
   }
 
   .hit-box {
@@ -490,112 +740,6 @@
     flex-shrink: 0;
   }
 
-  .horse-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 11px 12px;
-    margin-bottom: 9px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .horse-card.compact {
-    padding: 8px 11px;
-    margin-bottom: 6px;
-    gap: 0;
-  }
-
-  .horse-card.compact .param-bars,
-  .horse-card.compact .horse-note {
-    display: none;
-  }
-
-  .horse-card.compact .mark-btn {
-    width: 34px;
-    height: 34px;
-    font-size: 0.95rem;
-  }
-
-  .hc-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .hc-left {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-  }
-
-  .waku-badge {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 0.9rem;
-    flex-shrink: 0;
-  }
-  .waku-1 { background: #ffffff; color: #111111; border: 1px solid #999; }
-  .waku-2 { background: #222222; color: #ffffff; border: 1px solid #666; }
-  .waku-3 { background: #e62e2e; color: #ffffff; }
-  .waku-4 { background: #2468d8; color: #ffffff; }
-  .waku-5 { background: #f2d024; color: #111111; }
-  .waku-6 { background: #229e45; color: #ffffff; }
-  .waku-7 { background: #f07d18; color: #ffffff; }
-  .waku-8 { background: #f279a6; color: #111111; }
-
-  .horse-name {
-    font-size: 0.98rem;
-    font-weight: 800;
-  }
-  .horse-meta {
-    font-size: 0.75rem;
-    color: var(--text-sub);
-  }
-  .horse-note {
-    font-size: 0.74rem;
-    color: #cde3d6;
-    background: #0b1911;
-    padding: 6px 8px;
-    border-radius: 6px;
-    border-left: 3px solid var(--accent-gold-dark);
-  }
-
-  .mark-btn {
-    background: #0b1911;
-    border: 2px solid var(--accent-gold);
-    color: var(--accent-gold);
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    font-size: 1.05rem;
-    font-weight: 900;
-    cursor: pointer;
-    flex-shrink: 0;
-    touch-action: manipulation;
-  }
-
-  .param-bars {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
-    background: #0a160f;
-    padding: 6px;
-    border-radius: 8px;
-    font-size: 0.68rem;
-    text-align: center;
-  }
-  .p-item span { display: block; color: var(--text-sub); }
-  .p-item strong { color: #fff; font-size: 0.8rem; }
-
   .mode-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -636,11 +780,12 @@
     border: 1px solid var(--accent-gold-dark);
     color: var(--accent-gold);
     border-radius: 8px;
-    padding: 6px;
+    padding: 7px;
     font-size: 0.73rem;
     font-weight: 800;
     cursor: pointer;
     touch-action: manipulation;
+    min-height: 34px;
   }
 
   .weight-row {
@@ -741,6 +886,7 @@
     font-size: 0.8rem;
     font-weight: 800;
     cursor: pointer;
+    min-height: 36px;
   }
 
   .detail-mode-tabs {
@@ -906,7 +1052,7 @@
   }
   .live-telop {
     flex: 1;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: #fff;
     line-height: 1.35;
@@ -917,7 +1063,7 @@
     flex: 1;
     width: 100%;
     overflow: hidden;
-    background: #1a5c2a;
+    background: #175c2a;
   }
   canvas { display: block; width: 100%; height: 100%; }
 
@@ -1086,11 +1232,18 @@
 
     <div class="sec-title">
       <div>
-        <span>出走馬データ（印をタップで変更可）</span>
+        <span>出走馬一覧（行タップで詳細メモ展開）</span>
         <div style="font-size:0.7rem; color:var(--text-sub); font-weight:600;" id="listMetaBadge">発走予定: 2026/12/27 15:25 ／ 調査: 2026/12/13 08:00</div>
       </div>
-      <button type="button" class="sound-btn" id="toggleCompactCardsBtn">📋 簡易表示に切替</button>
     </div>
+
+    <div class="sort-bar" id="sortBar">
+      <button type="button" class="sort-btn active" data-sort="num">馬番順</button>
+      <button type="button" class="sort-btn" data-sort="odds">オッズ順</button>
+      <button type="button" class="sort-btn" data-sort="prob">期待率順</button>
+      <button type="button" class="sort-btn" data-sort="mark">予想印順</button>
+    </div>
+
     <div id="horseListContainer"></div>
   </section>
 
@@ -1392,21 +1545,24 @@
   ];
 
   const WAKU_COLORS = {
-    1: { bg: "#ffffff", fg: "#111111" },
-    2: { bg: "#222222", fg: "#ffffff" },
-    3: { bg: "#e62e2e", fg: "#ffffff" },
-    4: { bg: "#2468d8", fg: "#ffffff" },
-    5: { bg: "#f2d024", fg: "#111111" },
-    6: { bg: "#229e45", fg: "#ffffff" },
-    7: { bg: "#f07d18", fg: "#ffffff" },
-    8: { bg: "#f279a6", fg: "#111111" }
+    1: { bg: "#ffffff", fg: "#111111", accent: "#d4d4d4" },
+    2: { bg: "#222222", fg: "#ffffff", accent: "#666666" },
+    3: { bg: "#e62e2e", fg: "#ffffff", accent: "#ff6b6b" },
+    4: { bg: "#2468d8", fg: "#ffffff", accent: "#6ca3ff" },
+    5: { bg: "#f2d024", fg: "#111111", accent: "#ffe66d" },
+    6: { bg: "#229e45", fg: "#ffffff", accent: "#5ee083" },
+    7: { bg: "#f07d18", fg: "#ffffff", accent: "#ffad66" },
+    8: { bg: "#f279a6", fg: "#111111", accent: "#ffb3cf" }
   };
 
   const MARKS = ["◎", "○", "▲", "△", "無"];
+  const MARK_ORDER = { "◎": 0, "○": 1, "▲": 2, "△": 3, "無": 4 };
+
   let currentStep = 1;
   let activeSlotId = "slot_default_1";
   let savedSlots = [];
-  let isCompactCards = false;
+  let sortBy = "num";
+  let expandedHorseNums = new Set();
   let actualResult = { r1: "", r2: "", r3: "" };
   let raceMeta = {
     raceTitle: DEFAULT_DATA.raceTitle,
@@ -1442,6 +1598,22 @@
     return horses.find(h => Number(h.num) === n) || { num: n, name: `${n}番馬` };
   }
 
+  function getStyleBadgeClass(style) {
+    if (style === "逃げ") return "style-nige";
+    if (style === "先行") return "style-senko";
+    if (style === "差し") return "style-sashi";
+    if (style === "追込") return "style-oikomi";
+    return "style-senko";
+  }
+
+  function getScoreTierClass(val) {
+    const n = Number(val) || 0;
+    if (n >= 90) return "tier-high";
+    if (n >= 80) return "tier-mid";
+    if (n < 70) return "tier-low";
+    return "";
+  }
+
   function cloneCurrentSnapshot(slotId) {
     return {
       id: slotId || ("slot_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
@@ -1466,25 +1638,11 @@
       }
       localStorage.setItem(STORAGE_KEY_V3, JSON.stringify({
         activeSlotId,
-        isCompactCards,
+        sortBy,
         slots: savedSlots
       }));
       document.getElementById("globalSaveBadge").textContent = `保存済(${savedSlots.length}件)`;
     } catch (e) {}
-  }
-
-  function updateCompactToggleUI() {
-    const btn = document.getElementById("toggleCompactCardsBtn");
-    if (!btn) return;
-    btn.textContent = isCompactCards ? "📄 詳細表示に戻す" : "📋 簡易表示に切替";
-    btn.classList.toggle("active-toggle", isCompactCards);
-  }
-
-  function toggleCompactCards() {
-    isCompactCards = !isCompactCards;
-    updateCompactToggleUI();
-    renderHorseList();
-    persistAllSlots(false);
   }
 
   function loadMultiStore() {
@@ -1492,14 +1650,13 @@
       const raw = localStorage.getItem(STORAGE_KEY_V3);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (typeof parsed.isCompactCards === "boolean") {
-          isCompactCards = parsed.isCompactCards;
+        if (parsed.sortBy && ["num", "odds", "prob", "mark"].includes(parsed.sortBy)) {
+          sortBy = parsed.sortBy;
         }
         if (parsed && Array.isArray(parsed.slots) && parsed.slots.length > 0) {
           savedSlots = parsed.slots;
           activeSlotId = parsed.activeSlotId || parsed.slots[0].id;
           const curSlot = savedSlots.find(s => s.id === activeSlotId) || savedSlots[0];
-          updateCompactToggleUI();
           applySlotToWorkspace(curSlot, false);
           return;
         }
@@ -1527,7 +1684,6 @@
     });
     savedSlots = [slot1, slot2];
     activeSlotId = slot1.id;
-    updateCompactToggleUI();
     applySlotToWorkspace(slot1, false);
     persistAllSlots(false);
   }
@@ -1540,6 +1696,7 @@
     selectedModeId = MODES.some(m => m.id === slot.selectedModeId) ? slot.selectedModeId : "balanced";
     detailModeId = selectedModeId;
     actualResult = Object.assign({ r1: "", r2: "", r3: "" }, slot.actualResult || {});
+    expandedHorseNums.clear();
 
     document.getElementById("actualRank1Input").value = actualResult.r1 || "";
     document.getElementById("actualRank2Input").value = actualResult.r2 || "";
@@ -1549,6 +1706,7 @@
       document.getElementById("actualResultFold").open = true;
     }
 
+    syncSortBarUI();
     syncRaceDisplay();
     renderSavedSlots();
     renderHorseList();
@@ -1661,9 +1819,12 @@
     actualResult = { r1: "", r2: "", r3: "" };
     selectedModeId = "balanced";
     detailModeId = "balanced";
+    sortBy = "num";
+    expandedHorseNums.clear();
     document.getElementById("actualRank1Input").value = "";
     document.getElementById("actualRank2Input").value = "";
     document.getElementById("actualRank3Input").value = "";
+    syncSortBarUI();
     persistAllSlots(true);
     syncRaceDisplay();
     renderSavedSlots();
@@ -1732,45 +1893,128 @@
     }
   }
 
+  function syncSortBarUI() {
+    document.querySelectorAll("#sortBar .sort-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.getAttribute("data-sort") === sortBy);
+    });
+  }
+
+  function getSortedHorsesWithMetrics() {
+    const scored = calculateScoresForMode(selectedModeId);
+    const list = scored.slice();
+    if (sortBy === "odds") {
+      list.sort((a, b) => Number(a.odds) - Number(b.odds) || Number(a.num) - Number(b.num));
+    } else if (sortBy === "prob") {
+      list.sort((a, b) => b.winProb - a.winProb || Number(a.num) - Number(b.num));
+    } else if (sortBy === "mark") {
+      list.sort((a, b) => (MARK_ORDER[a.mark] ?? 9) - (MARK_ORDER[b.mark] ?? 9) || b.winProb - a.winProb || Number(a.num) - Number(b.num));
+    } else {
+      list.sort((a, b) => Number(a.num) - Number(b.num));
+    }
+    return list;
+  }
+
+  function setHorseMark(horseNum, nextMark) {
+    const target = horses.find(h => Number(h.num) === Number(horseNum));
+    if (!target || !MARKS.includes(nextMark)) return;
+    const prevMark = target.mark;
+    target.mark = nextMark;
+    if (nextMark === "◎" && prevMark !== "◎") target.pro = Math.min(99, target.pro + 3);
+    if (nextMark === "無" && prevMark === "◎") target.pro = Math.max(55, target.pro - 3);
+    persistAllSlots(true);
+    renderSavedSlots();
+    renderHorseList();
+    updateModeDetails();
+    renderActualHitJudgment(false);
+  }
+
   function renderHorseList() {
     const container = document.getElementById("horseListContainer");
-    const compactCls = isCompactCards ? " compact" : "";
-    container.innerHTML = horses.map((h, i) => `
-      <div class="horse-card${compactCls}">
-        <div class="hc-top">
-          <div class="hc-left">
-            <span class="waku-badge waku-${h.waku}">${h.num}</span>
-            <div>
-              <div class="horse-name">${h.name}</div>
-              <div class="horse-meta">単勝 ${Number(h.odds).toFixed(1)}倍 ／ 脚質: ${h.style}</div>
+    const list = getSortedHorsesWithMetrics();
+
+    container.innerHTML = list.map(h => {
+      const isExp = expandedHorseNums.has(Number(h.num));
+      const styleCls = getStyleBadgeClass(h.style);
+      const cPro = getScoreTierClass(h.pro);
+      const cStat = getScoreTierClass(h.stat);
+      const cOdds = getScoreTierClass(h.oddsScore);
+      const cBuzz = getScoreTierClass(h.buzz);
+      const cPace = getScoreTierClass(h.pace);
+
+      const quickMarkButtons = MARKS.map(m =>
+        `<button type="button" class="qmark-btn ${h.mark === m ? "active" : ""}" data-qmark-num="${h.num}" data-qmark-val="${m}">${m}</button>`
+      ).join("");
+
+      return `
+        <div class="horse-card ${isExp ? "expanded" : ""}" data-horse-num="${h.num}">
+          <div class="hc-main-row" data-toggle-detail="${h.num}">
+            <div class="hc-left">
+              <span class="waku-badge waku-${h.waku}">${h.num}</span>
+              <div class="hc-info">
+                <div class="hc-name-line">
+                  <span class="horse-name">${h.name}</span>
+                  <span class="style-pill ${styleCls}">${h.style}</span>
+                </div>
+                <div class="horse-subline">
+                  <span class="odds-strong">${Number(h.odds).toFixed(1)}倍</span>
+                  <span>期待${h.winProb.toFixed(1)}%</span>
+                  <span class="expand-hint">${isExp ? "▴ 閉じる" : "▾ 詳細"}</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="mark-btn mark-${h.mark}" data-cycle-mark="${h.num}" aria-label="${h.name}の印を変更">${h.mark}</button>
+          </div>
+
+          <div class="param-strip" data-toggle-detail="${h.num}">
+            <div class="p-cell ${cPro}"><span>新聞</span><strong>${h.pro}</strong></div>
+            <div class="p-cell ${cStat}"><span>実績</span><strong>${h.stat}</strong></div>
+            <div class="p-cell ${cOdds}"><span>人気</span><strong>${h.oddsScore}</strong></div>
+            <div class="p-cell ${cBuzz}"><span>口コミ</span><strong>${h.buzz}</strong></div>
+            <div class="p-cell ${cPace}"><span>展開</span><strong>${h.pace}</strong></div>
+          </div>
+
+          <div class="horse-detail-drawer">
+            <div class="quick-mark-row">${quickMarkButtons}</div>
+            <div class="memo-stack">
+              <div>📰 <strong>新聞・調教：</strong>${h.proMemo || "-"}</div>
+              <div>📊 <strong>実績・適性：</strong>${h.statMemo || "-"}</div>
+              <div>💬 <strong>口コミ・気配：</strong>${h.buzzMemo || "-"}</div>
+              <div>🌪️ <strong>展開・枠順：</strong>${h.paceMemo || "-"}</div>
             </div>
           </div>
-          <button type="button" class="mark-btn" data-mark-idx="${i}">${h.mark}</button>
         </div>
-        <div class="param-bars">
-          <div class="p-item"><span>プロ新聞</span><strong>${h.pro}</strong></div>
-          <div class="p-item"><span>実績データ</span><strong>${h.stat}</strong></div>
-          <div class="p-item"><span>オッズ支持</span><strong>${h.oddsScore}</strong></div>
-          <div class="p-item"><span>口コミ熱</span><strong>${h.buzz}</strong></div>
-          <div class="p-item"><span>展開適性</span><strong>${h.pace}</strong></div>
-        </div>
-        <div class="horse-note">${h.proMemo || "専門評価・展開データを反映済み"}</div>
-      </div>
-    `).join("");
+      `;
+    }).join("");
 
-    container.querySelectorAll("[data-mark-idx]").forEach(btn => {
-      btn.addEventListener("click", function() {
-        const idx = Number(this.getAttribute("data-mark-idx"));
-        const cur = horses[idx].mark;
-        const next = MARKS[(MARKS.indexOf(cur) + 1) % MARKS.length];
-        horses[idx].mark = next;
-        if (next === "◎") horses[idx].pro = Math.min(99, horses[idx].pro + 5);
-        if (next === "無") horses[idx].pro = Math.max(55, horses[idx].pro - 5);
-        persistAllSlots(true);
-        renderSavedSlots();
+    container.querySelectorAll("[data-toggle-detail]").forEach(el => {
+      el.addEventListener("click", function() {
+        const hNum = Number(this.getAttribute("data-toggle-detail"));
+        if (expandedHorseNums.has(hNum)) {
+          expandedHorseNums.delete(hNum);
+        } else {
+          expandedHorseNums.add(hNum);
+        }
         renderHorseList();
-        updateModeDetails();
-        renderActualHitJudgment(false);
+      });
+    });
+
+    container.querySelectorAll("[data-cycle-mark]").forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const hNum = Number(this.getAttribute("data-cycle-mark"));
+        const target = horses.find(x => Number(x.num) === hNum);
+        if (!target) return;
+        const next = MARKS[(MARKS.indexOf(target.mark) + 1) % MARKS.length];
+        setHorseMark(hNum, next);
+      });
+    });
+
+    container.querySelectorAll("[data-qmark-num]").forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        const hNum = Number(this.getAttribute("data-qmark-num"));
+        const val = this.getAttribute("data-qmark-val");
+        setHorseMark(hNum, val);
       });
     });
   }
@@ -1930,6 +2174,7 @@
         renderModes();
         updateModeDetails();
         renderActualHitJudgment(false);
+        if (sortBy === "prob") renderHorseList();
       });
     });
 
@@ -1971,7 +2216,7 @@
       <div class="preview-row">
         <div style="display:flex; align-items:center; gap:8px;">
           <strong style="color:var(--accent-gold);">${idx + 1}位</strong>
-          <span class="waku-badge waku-${h.waku}" style="width:24px;height:24px;font-size:0.8rem;">${h.num}</span>
+          <span class="waku-badge waku-${h.waku}" style="width:28px;height:28px;font-size:0.85rem;">${h.num}</span>
           <strong>${h.name}</strong>
           <span style="font-size:0.74rem; color:var(--text-sub);">(${h.odds}倍)</span>
         </div>
@@ -2015,7 +2260,7 @@
       return `
         <tr>
           <td class="horse-col">
-            <span class="waku-badge waku-${h.waku}" style="width:20px;height:20px;font-size:0.72rem;margin-right:4px;">${h.num}</span>
+            <span class="waku-badge waku-${h.waku}" style="width:22px;height:22px;font-size:0.75rem;margin-right:4px;">${h.num}</span>
             ${h.name}
           </td>
           ${cols}
@@ -2260,60 +2505,131 @@
     } catch (e) {}
   }
 
-  function drawRaceHorse(ctx, h, x, y, bounce, isTop3Spurt) {
+  function drawThoroughbredIcon(ctx, h, x, y, stridePhase, isRunning, isTop3Spurt, scale) {
     const wc = WAKU_COLORS[h.waku] || WAKU_COLORS[1];
-    const legSwing = Math.sin(bounce * 1.4) * 6;
+    const s = scale || 1.0;
+    const bob = isRunning ? Math.sin(stridePhase * 2.0) * 2.2 * s : 0;
+    const legA = isRunning ? Math.sin(stridePhase * 1.6) * 7.5 * s : 0;
+    const legB = isRunning ? Math.sin(stridePhase * 1.6 + Math.PI * 0.7) * 7.5 * s : 0;
+
+    ctx.save();
+    ctx.translate(x, y + bob);
 
     if (isTop3Spurt) {
-      ctx.fillStyle = "rgba(255, 215, 0, 0.36)";
+      const grad = ctx.createRadialGradient(-4 * s, 0, 2 * s, -4 * s, 0, 26 * s);
+      grad.addColorStop(0, "rgba(255, 224, 115, 0.55)");
+      grad.addColorStop(1, "rgba(255, 215, 0, 0)");
+      ctx.fillStyle = grad;
       ctx.beginPath();
-      ctx.arc(x - 6, y, 24, 0, Math.PI * 2);
+      ctx.arc(-4 * s, 0, 26 * s, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+    // 地面の影
+    ctx.fillStyle = "rgba(0, 0, 0, 0.36)";
     ctx.beginPath();
-    ctx.ellipse(x, y + 12, 16, 4.5, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, 9 * s, 17 * s, 4 * s, 0, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = "#3a1e0b";
-    ctx.lineWidth = 3;
+    // 脚（後肢・前肢）
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "#3b1d0a";
+    ctx.lineWidth = Math.max(2, 3.1 * s);
     ctx.beginPath();
-    ctx.moveTo(x - 10, y + 3 + bounce);
-    ctx.lineTo(x - 14 - legSwing, y + 11);
-    ctx.moveTo(x + 9, y + 3 + bounce);
-    ctx.lineTo(x + 13 + legSwing, y + 11);
+    ctx.moveTo(-10 * s, 2 * s);
+    ctx.lineTo(-15 * s - legA, 9 * s);
+    ctx.moveTo(-6 * s, 2 * s);
+    ctx.lineTo(-9 * s - legB, 9 * s);
+    ctx.moveTo(8 * s, 2 * s);
+    ctx.lineTo(13 * s + legA, 9 * s);
+    ctx.moveTo(11 * s, 2 * s);
+    ctx.lineTo(15 * s + legB, 9 * s);
     ctx.stroke();
 
-    ctx.fillStyle = "#5c3317";
+    // 尻尾（サラブレッドらしく流れる尾）
+    const tailWag = isRunning ? Math.sin(stridePhase * 1.8) * 3.5 * s : 0;
+    ctx.strokeStyle = "#2b1407";
+    ctx.lineWidth = Math.max(2, 3.2 * s);
     ctx.beginPath();
-    ctx.ellipse(x, y + bounce, 16, 8, 0, 0, Math.PI * 2);
+    ctx.moveTo(-14 * s, -2 * s);
+    ctx.quadraticCurveTo(-22 * s, -4 * s + tailWag, -24 * s, 3 * s + tailWag);
+    ctx.stroke();
+
+    // 馬体（流線型の胴体＋首＋頭部）
+    ctx.fillStyle = "#6b3a19";
+    ctx.beginPath();
+    ctx.ellipse(-1 * s, -1 * s, 14.5 * s, 6.8 * s, 0, 0, Math.PI * 2);
     ctx.fill();
 
+    // 首と頭
     ctx.beginPath();
-    ctx.moveTo(x + 10, y - 3 + bounce);
-    ctx.lineTo(x + 21, y - 11 + bounce);
-    ctx.lineTo(x + 25, y - 5 + bounce);
-    ctx.lineTo(x + 14, y + 3 + bounce);
+    ctx.moveTo(9 * s, -4 * s);
+    ctx.lineTo(18 * s, -12.5 * s);
+    ctx.lineTo(24.5 * s, -9.5 * s);
+    ctx.lineTo(22.5 * s, -5.5 * s);
+    ctx.lineTo(13 * s, 2 * s);
     ctx.closePath();
     ctx.fill();
 
+    // たてがみ
+    ctx.strokeStyle = "#2b1407";
+    ctx.lineWidth = Math.max(1.6, 2.3 * s);
+    ctx.beginPath();
+    ctx.moveTo(9 * s, -5.5 * s);
+    ctx.lineTo(17 * s, -13 * s);
+    ctx.stroke();
+
+    // ゼッケン（枠色背景＋馬番）
+    const zW = 12 * s;
+    const zH = 8.5 * s;
     ctx.fillStyle = wc.bg;
-    ctx.fillRect(x - 7, y - 6 + bounce, 13, 9);
+    ctx.fillRect(-6 * s, -5.5 * s, zW, zH);
     ctx.strokeStyle = "#111";
     ctx.lineWidth = 1;
-    ctx.strokeRect(x - 7, y - 6 + bounce, 13, 9);
+    ctx.strokeRect(-6 * s, -5.5 * s, zW, zH);
 
     ctx.fillStyle = wc.fg;
-    ctx.font = "bold 8px sans-serif";
+    ctx.font = `900 ${Math.max(8, Math.round(7.8 * s))}px sans-serif`;
     ctx.textAlign = "center";
-    ctx.fillText(h.num, x - 0.5, y + 1.5 + bounce);
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(h.num), -6 * s + zW * 0.5, -5.5 * s + zH * 0.5 + 0.4);
 
-    ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
-    ctx.fillRect(x - 36, y - 24 + bounce, 64, 12);
-    ctx.fillStyle = isTop3Spurt ? "#ffd700" : "#ffffff";
-    ctx.font = "bold 9px sans-serif";
-    ctx.fillText(h.num + "." + h.name.slice(0, 5), x - 4, y - 15 + bounce);
+    // 騎手（枠色勝負服＋ヘルメット）
+    ctx.fillStyle = wc.bg;
+    ctx.beginPath();
+    ctx.ellipse(2.5 * s, -8.5 * s, 5.2 * s, 3.6 * s, -0.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#111";
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+
+    ctx.fillStyle = wc.bg;
+    ctx.beginPath();
+    ctx.arc(6.2 * s, -12.8 * s, 3.6 * s, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // 馬名＆馬番タグ（重なり防止のため上方に浮かせて描画）
+    const tagFont = Math.max(9, Math.round(9.2 * s));
+    ctx.font = `800 ${tagFont}px sans-serif`;
+    const labelStr = `${h.num}.${h.name.slice(0, 5)}`;
+    const textW = ctx.measureText(labelStr).width;
+    const boxW = textW + 10;
+    const boxH = tagFont + 4;
+    const boxX = -boxW * 0.5 - 2 * s;
+    const boxY = -27 * s;
+
+    ctx.fillStyle = "rgba(6, 17, 11, 0.85)";
+    ctx.fillRect(boxX, boxY, boxW, boxH);
+    ctx.fillStyle = wc.bg;
+    ctx.fillRect(boxX, boxY, 3, boxH);
+
+    ctx.fillStyle = isTop3Spurt ? "#ffe073" : "#ffffff";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText(labelStr, boxX + 6, boxY + boxH * 0.5 + 0.4);
+
+    ctx.restore();
   }
 
   function startRaceSequence() {
@@ -2392,35 +2708,67 @@
         }
       }
 
-      ctx.fillStyle = "#1c6b30";
+      // 芝コース描画（ターフストライプ＋内柵・ハロン棒）
+      ctx.fillStyle = "#19662d";
       ctx.fillRect(0, 0, W, H);
 
       const stripeW = 48;
       const offset = -((maxProg * 1.6) % (stripeW * 2));
-      ctx.fillStyle = "#227a38";
+      ctx.fillStyle = "#207836";
       for (let x = offset; x < W; x += stripeW * 2) {
-        ctx.fillRect(x, 24, stripeW, H - 24);
+        ctx.fillRect(x, 22, stripeW, H - 22);
       }
 
+      // 内ラチ（白柵ライン）
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.fillRect(0, 20, W, 3);
+      ctx.fillStyle = "rgba(255,255,255,0.45)";
+      ctx.fillRect(0, H - 8, W, 2);
+
+      // 残りハロン表示（400m / 200m）
+      const remainRatio = Math.max(0, 1 - maxProg / RACE_DIST);
+      const furlongText = remainRatio > 0.5 ? "残り 600m" : (remainRatio > 0.25 ? "残り 400m" : "残り 200m");
+      ctx.fillStyle = "rgba(6, 17, 11, 0.72)";
+      ctx.fillRect(10, 28, 74, 18);
+      ctx.fillStyle = "#ffe073";
+      ctx.font = "bold 10px sans-serif";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(furlongText, 16, 37);
+
+      // ゴールライン
       const goalX = W * 0.86 + (RACE_DIST - maxProg) * 1.6;
       if (goalX < W + 40) {
         ctx.fillStyle = "#ffffff";
-        ctx.fillRect(goalX - 2, 24, 4, H - 24);
+        ctx.fillRect(goalX - 2, 22, 4, H - 22);
         ctx.fillStyle = "#ffd700";
-        ctx.fillRect(goalX - 20, 26, 40, 16);
+        ctx.fillRect(goalX - 22, 24, 44, 16);
         ctx.fillStyle = "#111";
-        ctx.font = "bold 10px sans-serif";
+        ctx.font = "900 10px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("GOAL", goalX, 38);
+        ctx.textBaseline = "middle";
+        ctx.fillText("GOAL", goalX, 32);
       }
 
-      const laneTop = 50;
-      const laneH = (H - laneTop - 20) / Math.max(1, simHorses.length);
+      const laneTop = 52;
+      const usableH = Math.max(120, H - laneTop - 16);
+      const laneH = usableH / Math.max(1, simHorses.length);
+      const horseScale = Math.max(0.82, Math.min(1.15, laneH / 38));
+
       simHorses.forEach((h, i) => {
-        const x = Math.min(W * 0.84, 34 + (h.progress / RACE_DIST) * (W * 0.76));
-        const y = laneTop + i * laneH + laneH * 0.5;
-        const bounce = phase === "gate" ? 0 : Math.sin(now * 0.025 + i) * 2.8;
-        drawRaceHorse(ctx, h, x, y, bounce, phase === "spurt" && h.rank <= 3);
+        const x = Math.min(W * 0.84, 38 + (h.progress / RACE_DIST) * (W * 0.74));
+        const y = laneTop + i * laneH + laneH * 0.55;
+        const stridePhase = now * 0.018 + i * 1.1;
+        drawThoroughbredIcon(
+          ctx,
+          h,
+          x,
+          y,
+          stridePhase,
+          phase !== "gate",
+          phase === "spurt" && h.rank <= 3,
+          horseScale
+        );
       });
 
       if (maxProg >= RACE_DIST) {
@@ -2453,7 +2801,7 @@
         <div class="rank-medal">${medals[i]}</div>
         <div>
           <div>
-            <span class="waku-badge waku-${h.waku}">${h.num}</span>
+            <span class="waku-badge waku-${h.waku}" style="width:28px;height:28px;font-size:0.85rem;">${h.num}</span>
             <strong>${h.name}</strong> (${h.odds}倍)
           </div>
           <div style="font-size:0.75rem; color:#dcebe2; margin-top:3px;">
@@ -2491,6 +2839,15 @@
   function init() {
     loadMultiStore();
 
+    document.querySelectorAll("#sortBar .sort-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        sortBy = this.getAttribute("data-sort");
+        syncSortBarUI();
+        renderHorseList();
+        persistAllSlots(false);
+      });
+    });
+
     document.getElementById("mainActionBtn").addEventListener("click", handleMainAction);
     document.getElementById("tab-1").addEventListener("click", () => switchStep(1));
     document.getElementById("tab-2").addEventListener("click", () => switchStep(2));
@@ -2502,8 +2859,6 @@
     document.getElementById("openCurrentDetailBtn").addEventListener("click", () => openDetailPage(selectedModeId));
     document.getElementById("openResultDetailBtn").addEventListener("click", () => openDetailPage(selectedModeId));
     document.getElementById("closeDetailBtn").addEventListener("click", closeDetailPage);
-
-    document.getElementById("toggleCompactCardsBtn").addEventListener("click", toggleCompactCards);
 
     document.getElementById("saveAsNewSlotBtn").addEventListener("click", saveAsNewSlot);
     document.getElementById("overwriteActiveSlotBtn").addEventListener("click", overwriteActiveSlot);
